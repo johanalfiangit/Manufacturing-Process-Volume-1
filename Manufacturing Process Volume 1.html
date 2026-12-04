@@ -1,0 +1,647 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Advanced Manufacturing Lab | Johan Alfian Pradana</title>
+<style>
+:root{--navy:#102a43;--blue:#1479b8;--cyan:#25b6c5;--orange:#f59e0b;--ink:#23364a;--muted:#62778b;--bg:#f1f6fa;--line:#d8e4ed}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,Arial}header{background:linear-gradient(120deg,#0c2340,#126aa2 62%,#1aa0a4);color:#fff;padding:30px 4vw}.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:800}h1{font-size:clamp(28px,4vw,44px);line-height:1.12;margin:8px 0}.author{font-weight:750;color:#d7f4ff;font-size:18px}header p{max-width:920px;color:#e2f5ff}nav{position:sticky;top:0;z-index:9;background:white;display:flex;gap:5px;overflow:auto;padding:10px 3vw;border-bottom:1px solid var(--line)}nav a{white-space:nowrap;text-decoration:none;color:var(--navy);font-size:12px;font-weight:800;padding:8px 11px;border-radius:9px}nav a:hover{background:#e6f6f8}main{max-width:1280px;margin:24px auto;padding:0 17px 60px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:17px 0;box-shadow:0 8px 25px #18395409}h2{color:var(--navy);font-size:24px;margin:0 0 12px}h3{color:#155b8d;margin:15px 0 7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}label{display:block;font-size:12px;font-weight:800;color:#526579;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid #cbd8e5;border-radius:9px;padding:10px;font:inherit}button{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:white;font-weight:800;cursor:pointer}button.secondary{background:#eaf1f7;color:var(--navy)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.topic{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;cursor:pointer}.topic:hover,.topic.active{border-color:var(--cyan);box-shadow:0 6px 18px #25b6c522}.topic b{color:var(--navy)}.tag{display:inline-block;background:#e6f6f8;color:#12617d;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800}.simgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:15px}#scene{width:100%;height:430px;display:block;border-radius:14px;background:radial-gradient(circle at 50% 35%,#e8f7fb,#dce8f1 72%,#cad9e5)}.control{background:#f5f9fc;border:1px solid var(--line);padding:14px;border-radius:13px}.control input[type=range]{padding:0}.readout{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.metric{background:white;border:1px solid var(--line);padding:9px;border-radius:9px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:18px;color:var(--navy)}.callout{background:#edf8fc;border-left:4px solid var(--cyan);padding:12px;border-radius:8px}.topicdetail{background:#fff;border:1px solid var(--line);padding:18px;border-radius:14px;margin-top:14px}.case{border-left:4px solid var(--orange);background:#fff8e9;padding:14px;border-radius:10px;margin:10px 0}.case textarea{min-height:90px}iframe{width:100%;height:1000px;border:1px solid var(--line);border-radius:14px;background:white}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid var(--line);padding:8px;vertical-align:top}th{background:#edf4fa;text-align:left}.small{font-size:12px;color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}@media(max-width:850px){.simgrid{grid-template-columns:1fr}#scene{height:350px}}@media print{nav,.no-print,button{display:none!important}body{background:white}main{max-width:none}.panel{box-shadow:none;break-inside:avoid}iframe{display:none}}
+
+.reading{margin:16px 0;border:1px solid var(--line);border-radius:12px;background:#fbfdff}
+.reading summary{cursor:pointer;padding:13px 15px;color:var(--navy);font-weight:800;background:#edf6fb;border-radius:12px}
+.readingbody{padding:16px;max-height:900px;overflow:auto}
+.readingbody h1,.readingbody h2,.readingbody h3{color:var(--navy);margin:18px 0 8px}
+.readingbody p{line-height:1.75;margin:8px 0}
+.readingbody table{margin:12px 0 18px;min-width:620px}
+.table-scroll{overflow:auto}
+.topicdetail h4{color:#155b8d;margin:18px 0 5px}
+</style></head><body>
+<header><div class="eyebrow">Interactive Manufacturing Engineering • Mg 1–15</div><h1>ADVANCED MANUFACTURING LAB</h1><div class="author">JOHAN ALFIAN PRADANA</div><p>Modul terpadu dan laboratorium simulasi proses manufaktur: material, casting, machining, welding, forming, additive manufacturing, dan laser-based manufacturing. Disusun mengikuti Sub-CPMK 1–4 untuk D-IV Teknologi Rekayasa Manufaktur.</p></header>
+<nav><a href="#identity">Identitas</a><a href="#roadmap">Roadmap Mg 1–15</a><a href="#sim3d">3D Process Lab</a><a href="#verification">Audit PDF</a><a href="#detail">Materi & Kasus</a><a href="#am">AM Lab V3</a><a href="#assessment">Evaluasi</a><a href="#references">Referensi</a></nav><main>
+<section class="panel" id="identity"><h2>Identitas Mahasiswa</h2><div class="grid"><div><label>NIM</label><input id="nim" placeholder="Masukkan NIM"></div><div><label>Nama Lengkap</label><input id="nama" placeholder="Masukkan nama"></div><div><label>Program Studi (dapat diedit)</label><input id="prodi" value="D-IV Teknologi Rekayasa Manufaktur"></div><div><label>Kelas</label><input id="kelas" placeholder="Kelas / kelompok"></div></div><div class="actions no-print"><button onclick="saveId()">Simpan identitas</button><span id="saved" class="small"></span></div></section>
+<section class="panel" id="roadmap"><h2>Struktur Pembelajaran Berdasarkan RPS</h2><table><tr><th>Minggu</th><th>Sub-CPMK</th><th>Materi</th><th>Fokus evaluasi</th></tr><tr><td>1–3</td><td>Sub-CPMK 1: karakteristik material, solidifikasi, perpindahan panas, pengecoran.</td><td>Mg 1–3: material; solidifikasi; heat transfer dan parameter casting.</td><td>Karakteristik material, tahapan casting, cacat dan parameter proses.</td></tr><tr><td>4–7</td><td>Sub-CPMK 2: pemotongan, parameter pemesinan, CNC, joining.</td><td>Mg 4–7: pemotongan; parameter; kualitas; pengelasan.</td><td>Cutting mechanics, Vc/feed/depth, kualitas, pemilihan joining.</td></tr><tr><td>8</td><td>Evaluasi Tengah Semester</td><td>Integrasi Mg 1–7</td><td>Analisis kasus manufaktur.</td></tr><tr><td>9–11</td><td>Sub-CPMK 3: bulk dan sheet metal forming, deformasi plastis, efisiensi industri Gresik.</td><td>Mg 9–11: bulk/sheet forming; plastic deformation; efisiensi.</td><td>Yield criteria, formability, cacat forming, efisiensi.</td></tr><tr><td>12–15</td><td>Sub-CPMK 4: AM dan laser-based manufacturing, kualitas, efisiensi, kebutuhan industri Gresik.</td><td>Mg 12–15: dasar dan klasifikasi AM; VPP/PBF/MEX; DED dan evaluasi teknologi AM. Laser cutting/welding/surface modification sebagai perluasan dengan sumber pelengkap.</td><td>Seleksi teknologi, parameter, kualitas, efisiensi.</td></tr></table><div class="callout"><b>Beban pembelajaran:</b> Mg 1–3: TM/BM/PT 3 × 2 × 50 menit; Mg 4–7 dan Mg 9–15: TM/BM/PT 4 × 2 × 50 menit, mengikuti RPS yang diberikan.</div></section>
+<section class="panel" id="sim3d"><h2>Interactive 3D Process Lab</h2><p>Pilih Mg 1–15, lalu tekan Jalankan Simulasi. Komponen proses bergerak secara animatif: pahat/nozzle/laser berpindah, benda kerja berputar, platform naik-turun, dan energi proses berdenyut. Seret model untuk orbit dan gunakan scroll untuk zoom. Visual merupakan simulasi kinematik-konseptual; bukan hasil solver termal, FEM, CFD, atau data mesin terkualifikasi.</p><div class="simgrid"><div><canvas id="scene"></canvas><div class="actions no-print"><button onclick="toggleRun()" id="runBtn">Jalankan simulasi</button><button class="secondary" onclick="resetScene()">Reset</button><button class="secondary" onclick="rotateScene()">Putar model</button></div><div class="small">Model 3D memakai Three.js; koneksi internet diperlukan untuk memuat library. Drag dan scroll dapat digunakan untuk melihat model.</div></div><div class="control"><span class="tag" id="processTag">Mg 1</span><h3 id="simTitle">Material dan sifat teknik</h3><div id="paramControls"></div><div class="readout"><div class="metric"><small>Parameter 1</small><strong id="metricA">—</strong></div><div class="metric"><small>Parameter 2</small><strong id="metricB">—</strong></div><div class="metric"><small>Indeks relatif</small><strong id="metricC">—</strong></div><div class="metric"><small>Risiko konseptual</small><strong id="metricD">—</strong></div></div><p class="small" id="simInsight"></p></div></div></section>
+<section class="panel" id="verification"><h2>Audit Kesesuaian Materi terhadap PDF Clemson</h2><p>Dokumen yang diverifikasi adalah Chapter 4: <i>Additive Manufacturing Processes</i>, 42 halaman PDF, halaman buku 124–163.</p><table><tr><th>Materi</th><th>Hasil verifikasi</th><th>Rujukan halaman buku</th></tr><tr><td>Mg 1–11</td><td>Tidak tercakup dalam Chapter 4; perlu sumber bab lain.</td><td>—</td></tr><tr><td>Mg 12</td><td>Sesuai langsung: definisi, sejarah, tujuh kategori, perbandingan additive/subtractive/formative/hybrid.</td><td>127–131</td></tr><tr><td>Mg 13</td><td>Sesuai langsung: SLA, DLP, CLIP, fotokimia, material, parameter, aplikasi.</td><td>133–141</td></tr><tr><td>Mg 14</td><td>Sebagian: laser sebagai sumber energi PBF dan laser-based DED; bukan cakupan penuh laser cutting/welding/surface modification.</td><td>144–156</td></tr><tr><td>Mg 15</td><td>Tidak dibahas khusus sebagai evaluasi alternatif laser.</td><td>—</td></tr></table><p class="small">Rujukan internal dokumen: daftar isi pp. 125; klasifikasi ASTM dan Table 4.1 p. 129; sejarah dan perbandingan pp. 130–131; VPP pp. 133–141; PBF pp. 142–148; DED pp. 148–157; Material Extrusion pp. 158–163.</p></section><section class="panel" id="detail"><h2>Materi Mendalam dan Studi Kasus per Minggu</h2><p>Urutan Mg 1–15 mengikuti roadmap RPS. Pilih kartu pertemuan untuk membaca narasi teknis, studi kasus, parameter, dan keluaran pembelajaran. Bahan ajar lengkap Chapter 4 Clemson tersedia pada Mg 12–15.</p><p>Pilih modul untuk membuka uraian, parameter, studi kasus, dan ruang jawaban.</p><div class="cards" id="topicCards"></div><div class="topicdetail" id="topicDetail"><h3>Pilih modul</h3></div></section>
+<section class="panel" id="am"><h2>AM Lab V3 — Simulator Tujuh Klasifikasi dengan Parameter Khusus</h2><p>Simulator V3 asli disertakan sebagai sub-laboratorium agar parameter dan visualisasi khusus PBF, DED, MEX, VPP, BJ, MJ, dan SHL tetap tersedia.</p><iframe title="AM Lab V3 Parameter Khusus" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;id&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;AM Lab — Simulator Additive Manufacturing&lt;/title&gt;
+&lt;style&gt;
+:root{
+ --navy:#17365d;--blue:#2878c8;--cyan:#21a6c7;--orange:#f39b27;--yellow:#f4c542;
+ --red:#e45b55;--green:#2e9d72;--purple:#8064bd;--ink:#203247;--muted:#687b8f;
+ --bg:#f3f7fb;--panel:#fff;--line:#dce6ef;--shadow:0 8px 24px rgba(27,55,84,.08)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(110deg,#17365d,#236da8 65%,#25a2bd);color:white;padding:22px clamp(16px,3vw,42px)}
+header .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.8;font-weight:700}
+header h1{margin:5px 0 4px;font-size:clamp(22px,3vw,34px);line-height:1.15}
+header p{margin:0;max-width:950px;color:#e6f2fc}
+.wrap{max-width:1600px;margin:auto;padding:18px clamp(12px,2vw,28px) 34px}
+.topbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tag{background:#e7f3fb;color:#1d659c;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:700}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,.85fr);gap:15px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.cardhead{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cardhead h2,.cardhead h3{margin:0;color:var(--navy);font-size:15px}
+.cardbody{padding:15px}
+.scene{position:relative;background:linear-gradient(180deg,#eaf4fb,#f8fbfe 65%,#e9f0f6);min-height:420px}
+canvas{display:block;width:100%;height:420px}
+.scenehint{position:absolute;left:14px;bottom:12px;background:#ffffffd9;border:1px solid #dce6ef;padding:6px 9px;border-radius:8px;color:#536c83;font-size:11px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:10px 15px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+button{font:inherit}
+.action{border:0;background:var(--navy);color:#fff;border-radius:8px;padding:10px 13px;font-weight:700;cursor:pointer}
+.action.secondary{background:#e8f1f8;color:var(--navy)}
+.action.orange{background:#e99020}
+.action:disabled{opacity:.45;cursor:not-allowed}
+.playrow{display:flex;gap:8px;flex-wrap:wrap}
+.progressline{height:9px;background:#e8eef4;border-radius:20px;overflow:hidden;margin:10px 0 4px}
+.progressfill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .15s}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.stat{background:#f5f9fc;border:1px solid #e3ebf2;border-radius:9px;padding:9px}
+.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.stat strong{font-size:17px;color:var(--navy)}
+.side{display:grid;gap:15px}
+.paramgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{min-width:0}
+.field label{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:#435b72;margin-bottom:5px}
+.field output{color:var(--blue);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select{width:100%;border:1px solid #d6e1eb;border-radius:8px;padding:9px;background:#fff;color:var(--ink)}
+.paramnote{font-size:11px;color:var(--muted);margin-top:10px}
+.processinfo h3{margin:0 0 7px;color:var(--navy);font-size:15px}
+.processinfo p{margin:0 0 10px;color:#52677c}
+.infochips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#edf4fa;color:#355b7c;border-radius:20px;padding:5px 8px;font-size:11px;font-weight:700}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readout div{background:#f7fafc;border:1px solid #e4ebf2;border-radius:8px;padding:9px}
+.readout b{display:block;color:var(--navy);font-size:12px}
+.readout span{font-size:11px;color:var(--muted)}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{padding:9px 10px;border-bottom:1px solid #e7edf3;text-align:left;vertical-align:top}
+th{background:#f2f7fb;color:var(--navy);font-size:11px}
+tr:last-child td{border-bottom:0}
+.note{background:#fff8e9;border:1px solid #f5dfae;border-radius:10px;padding:11px 12px;color:#74551e;font-size:12px}
+footer{color:#728397;font-size:11px;text-align:center;margin-top:16px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.paramgrid{grid-template-columns:1fr}.statgrid{grid-template-columns:repeat(2,1fr)}canvas{height:350px}.scene{min-height:350px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+ &lt;div class=&quot;eyebrow&quot;&gt;Virtual Manufacturing Laboratory • Pertemuan 12&lt;/div&gt;
+ &lt;h1&gt;AM Lab — Simulator Additive Manufacturing&lt;/h1&gt;
+ &lt;p&gt;Laboratorium virtual untuk mempelajari tujuh klasifikasi proses Additive Manufacturing berdasarkan ISO/ASTM 52900. Ubah parameter, jalankan simulasi, amati mekanisme pembentukan, dan bandingkan karakteristik proses.&lt;/p&gt;
+&lt;/header&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+ &lt;div class=&quot;topbar&quot;&gt;
+  &lt;div class=&quot;tabs&quot; id=&quot;tabs&quot;&gt;&lt;/div&gt;
+  &lt;span class=&quot;tag&quot;&gt;7 Klasifikasi • Parameter interaktif • Visualisasi proses&lt;/span&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;layout&quot;&gt;
+  &lt;main&gt;
+   &lt;section class=&quot;card&quot;&gt;
+    &lt;div class=&quot;cardhead&quot;&gt;&lt;h2 id=&quot;sceneTitle&quot;&gt;Powder Bed Fusion (PBF)&lt;/h2&gt;&lt;span class=&quot;tag&quot; id=&quot;modeTag&quot;&gt;Simulasi konseptual 3D&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;scene&quot;&gt;&lt;canvas id=&quot;view&quot; width=&quot;1000&quot; height=&quot;620&quot;&gt;&lt;/canvas&gt;&lt;div class=&quot;scenehint&quot; id=&quot;sceneHint&quot;&gt;Visualisasi skematik — bukan prediksi fisik tervalidasi.&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;legend&quot; id=&quot;legend&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;cardbody&quot;&gt;
+     &lt;div class=&quot;playrow&quot;&gt;
+      &lt;button class=&quot;action&quot; id=&quot;play&quot;&gt;▶ Jalankan simulasi&lt;/button&gt;
+      &lt;button class=&quot;action secondary&quot; id=&quot;step&quot;&gt;＋ Satu langkah&lt;/button&gt;
+      &lt;button class=&quot;action secondary&quot; id=&quot;reset&quot;&gt;↺ Reset&lt;/button&gt;
+      &lt;button class=&quot;action orange&quot; id=&quot;finish&quot;&gt;Selesaikan proses&lt;/button&gt;
+     &lt;/div&gt;
+     &lt;div class=&quot;progressline&quot;&gt;&lt;div class=&quot;progressfill&quot; id=&quot;progress&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+     &lt;div style=&quot;display:flex;justify-content:space-between;color:#718397;font-size:11px&quot;&gt;&lt;span id=&quot;stage&quot;&gt;Tahap: persiapan material&lt;/span&gt;&lt;strong id=&quot;percent&quot;&gt;0%&lt;/strong&gt;&lt;/div&gt;
+     &lt;div class=&quot;statgrid&quot;&gt;
+      &lt;div class=&quot;stat&quot;&gt;&lt;small&gt;Lapisan / tahap&lt;/small&gt;&lt;strong id=&quot;layerStat&quot;&gt;0 / 30&lt;/strong&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat&quot;&gt;&lt;small&gt;Waktu simulasi&lt;/small&gt;&lt;strong id=&quot;timeStat&quot;&gt;0.0 s&lt;/strong&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat&quot;&gt;&lt;small&gt;Energi relatif&lt;/small&gt;&lt;strong id=&quot;energyStat&quot;&gt;0%&lt;/strong&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat&quot;&gt;&lt;small&gt;Material terpakai&lt;/small&gt;&lt;strong id=&quot;materialStat&quot;&gt;0%&lt;/strong&gt;&lt;/div&gt;
+     &lt;/div&gt;
+    &lt;/div&gt;
+   &lt;/section&gt;
+   &lt;section class=&quot;card&quot; style=&quot;margin-top:15px&quot;&gt;
+    &lt;div class=&quot;cardhead&quot;&gt;&lt;h2&gt;Alur proses dan parameter aktif&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;cardbody&quot;&gt;
+     &lt;div class=&quot;readout&quot; id=&quot;flow&quot;&gt;&lt;/div&gt;
+     &lt;p class=&quot;paramnote&quot;&gt;Catatan: indikator energi, waktu, dan material merupakan indeks relatif untuk pembelajaran. Nilai tidak menggantikan perhitungan termal, mekanika, atau data mesin industri.&lt;/p&gt;
+    &lt;/div&gt;
+   &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;aside class=&quot;side&quot;&gt;
+   &lt;section class=&quot;card&quot;&gt;
+    &lt;div class=&quot;cardhead&quot;&gt;&lt;h2&gt;Panel pengaturan parameter&lt;/h2&gt;&lt;button class=&quot;action secondary&quot; id=&quot;defaults&quot; style=&quot;padding:6px 9px;font-size:11px&quot;&gt;Default&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;cardbody&quot;&gt;
+     &lt;div class=&quot;paramgrid&quot; id=&quot;params&quot;&gt;&lt;/div&gt;
+     &lt;div class=&quot;field&quot; style=&quot;margin-top:13px&quot;&gt;&lt;label for=&quot;speed&quot;&gt;Kecepatan animasi &lt;output id=&quot;speedVal&quot;&gt;0.75×&lt;/output&gt;&lt;/label&gt;&lt;input id=&quot;speed&quot; type=&quot;range&quot; min=&quot;.25&quot; max=&quot;3&quot; step=&quot;.25&quot; value=&quot;.75&quot;&gt;&lt;/div&gt;
+     &lt;div class=&quot;paramnote&quot; id=&quot;paramNote&quot;&gt;&lt;/div&gt;&lt;div class=&quot;readout&quot; id=&quot;liveParams&quot; style=&quot;margin-top:10px&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+   &lt;/section&gt;
+   &lt;section class=&quot;card&quot;&gt;
+    &lt;div class=&quot;cardhead&quot;&gt;&lt;h2&gt;Prinsip dan karakteristik&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;cardbody processinfo&quot;&gt;
+     &lt;h3 id=&quot;principleTitle&quot;&gt;&lt;/h3&gt;&lt;p id=&quot;principle&quot;&gt;&lt;/p&gt;
+     &lt;div class=&quot;infochips&quot; id=&quot;chips&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+   &lt;/section&gt;
+   &lt;section class=&quot;card&quot;&gt;
+    &lt;div class=&quot;cardhead&quot;&gt;&lt;h2&gt;Indikator pembelajaran&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;cardbody&quot;&gt;
+     &lt;div class=&quot;readout&quot; id=&quot;insights&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+   &lt;/section&gt;
+  &lt;/aside&gt;
+ &lt;/div&gt;
+ &lt;section class=&quot;card&quot; style=&quot;margin-top:15px&quot;&gt;
+  &lt;div class=&quot;cardhead&quot;&gt;&lt;h2&gt;Perbandingan tujuh klasifikasi AM&lt;/h2&gt;&lt;span class=&quot;tag&quot;&gt;Acuan terminologi: ISO/ASTM 52900&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;tablewrap&quot;&gt;
+   &lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Kelompok proses&lt;/th&gt;&lt;th&gt;Mekanisme pembentukan&lt;/th&gt;&lt;th&gt;Material umum&lt;/th&gt;&lt;th&gt;Parameter contoh&lt;/th&gt;&lt;th&gt;Aplikasi ilustratif&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+   &lt;tbody id=&quot;compare&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;
+  &lt;/div&gt;
+ &lt;/section&gt;
+ &lt;div class=&quot;note&quot; style=&quot;margin-top:14px&quot;&gt;&lt;b&gt;Batasan model:&lt;/b&gt; simulator ini merupakan media pembelajaran interaktif yang menggambarkan urutan proses dan pengaruh parameter secara kualitatif. Geometri, distribusi panas, aliran fluida, tegangan sisa, porositas, dan sifat mekanis nyata memerlukan model numerik/eksperimental tersendiri.&lt;/div&gt;
+ &lt;footer&gt;AM Lab • Media pembelajaran Teknologi Manufaktur • Jalankan file ini melalui browser modern (Chrome, Edge, Firefox, Safari).&lt;/footer&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const processes=[
+ {id:&#x27;pbf&#x27;,short:&#x27;PBF&#x27;,name:&#x27;Powder Bed Fusion (PBF)&#x27;,color:&#x27;#2878c8&#x27;,material:&#x27;Serbuk polimer atau logam&#x27;,mechanism:&#x27;Energi termal selektif melebur atau menyatukan area tertentu pada hamparan serbuk. Setelah satu lapisan selesai, platform turun dan serbuk baru diratakan.&#x27;,params:[[&#x27;Daya laser&#x27;,100,20,250,&#x27;W&#x27;],[&#x27;Kecepatan scan&#x27;,700,100,1500,&#x27;mm/s&#x27;],[&#x27;Ketebalan lapisan&#x27;,0.06,0.02,0.15,&#x27;mm&#x27;],[&#x27;Hatch spacing&#x27;,0.12,0.05,0.25,&#x27;mm&#x27;]],steps:[&#x27;Hamparkan serbuk&#x27;,&#x27;Pindai area dengan laser&#x27;,&#x27;Lelehkan / satukan serbuk&#x27;,&#x27;Turunkan platform&#x27;,&#x27;Ratakan lapisan baru&#x27;],chips:[&#x27;Serbuk&#x27;,&#x27;Laser / elektron&#x27;,&#x27;Lapisan selektif&#x27;],flow:[&#x27;Powder recoating&#x27;,&#x27;Selective energy input&#x27;,&#x27;Layer consolidation&#x27;,&#x27;Platform lowering&#x27;],application:&#x27;Komponen logam kompleks, implan, dan komponen ringan aerospace&#x27;,metric:&#x27;Energi input dan kepadatan energi relatif&#x27;,legend:[&#x27;Serbuk: #b8c8d5&#x27;,&#x27;Area terfusi: #2878c8&#x27;,&#x27;Sumber energi: #f39b27&#x27;]},
+ {id:&#x27;ded&#x27;,short:&#x27;DED&#x27;,name:&#x27;Directed Energy Deposition (DED)&#x27;,color:&#x27;#e99020&#x27;,material:&#x27;Serbuk atau kawat logam&#x27;,mechanism:&#x27;Material dialirkan langsung ke area pembentukan dan dilelehkan oleh sumber energi terfokus. Kepala deposisi bergerak mengikuti lintasan untuk membangun atau memperbaiki komponen.&#x27;,params:[[&#x27;Daya sumber energi&#x27;,1200,300,3000,&#x27;W&#x27;],[&#x27;Laju material&#x27;,8,1,20,&#x27;g/min&#x27;],[&#x27;Kecepatan deposisi&#x27;,12,2,30,&#x27;mm/s&#x27;],[&#x27;Aliran gas pelindung&#x27;,12,3,25,&#x27;L/min&#x27;]],steps:[&#x27;Siapkan substrat&#x27;,&#x27;Alirkan material&#x27;,&#x27;Fokuskan energi panas&#x27;,&#x27;Deposisi dan lelehkan material&#x27;,&#x27;Gerakkan nozzle mengikuti lintasan&#x27;],chips:[&#x27;Serbuk / kawat&#x27;,&#x27;Laser / busur / elektron&#x27;,&#x27;Deposisi langsung&#x27;],flow:[&#x27;Material feeding&#x27;,&#x27;Focused heat input&#x27;,&#x27;Melt-pool formation&#x27;,&#x27;Path-wise deposition&#x27;],application:&#x27;Perbaikan turbin, penambahan fitur, dan komponen logam besar&#x27;,metric:&#x27;Rasio suplai material terhadap kecepatan deposisi&#x27;,legend:[&#x27;Substrat: #9aaebe&#x27;,&#x27;Material deposit: #e99020&#x27;,&#x27;Melt pool: #e45b55&#x27;]},
+ {id:&#x27;ext&#x27;,short:&#x27;Extrusion&#x27;,name:&#x27;Material Extrusion&#x27;,color:&#x27;#2e9d72&#x27;,material:&#x27;Filamen termoplastik atau pasta&#x27;,mechanism:&#x27;Material didorong melalui nozzle, dipanaskan atau dikondisikan, lalu diletakkan mengikuti lintasan. Jalur material saling menyatu dan membentuk lapisan.&#x27;,params:[[&#x27;Temperatur nozzle&#x27;,210,170,260,&#x27;°C&#x27;],[&#x27;Kecepatan cetak&#x27;,120,10,200,&#x27;mm/s&#x27;],[&#x27;Tinggi lapisan&#x27;,0.12,0.06,0.30,&#x27;mm&#x27;],[&#x27;Infill&#x27;,25,5,100,&#x27;%&#x27;]],steps:[&#x27;Masukkan filamen&#x27;,&#x27;Panaskan material&#x27;,&#x27;Ekstrusi melalui nozzle&#x27;,&#x27;Letakkan jalur material&#x27;,&#x27;Ulangi lapisan berikutnya&#x27;],chips:[&#x27;Filamen / pasta&#x27;,&#x27;Nozzle&#x27;,&#x27;Ikatan antarlapisan&#x27;],flow:[&#x27;Filament feeding&#x27;,&#x27;Heating / softening&#x27;,&#x27;Nozzle extrusion&#x27;,&#x27;Raster deposition&#x27;],application:&#x27;Prototipe, jig, fixture, dan komponen polimer&#x27;,metric:&#x27;Konsumsi material dipengaruhi infill dan tinggi lapisan&#x27;,legend:[&#x27;Platform: #9aaebe&#x27;,&#x27;Jalur ekstrusi: #2e9d72&#x27;,&#x27;Nozzle: #e99020&#x27;]},
+ {id:&#x27;vat&#x27;,short:&#x27;Vat Photo&#x27;,name:&#x27;Vat Photopolymerization&#x27;,color:&#x27;#8064bd&#x27;,material:&#x27;Resin fotopolimer cair&#x27;,mechanism:&#x27;Cahaya memicu polimerisasi pada area resin yang dipilih. Lapisan yang mengeras menempel pada bagian sebelumnya; platform bergerak untuk membentuk lapisan selanjutnya.&#x27;,params:[[&#x27;Intensitas cahaya&#x27;,70,10,100,&#x27;%&#x27;],[&#x27;Waktu paparan&#x27;,4,1,12,&#x27;s&#x27;],[&#x27;Ketebalan lapisan&#x27;,0.05,0.02,0.15,&#x27;mm&#x27;],[&#x27;Kecepatan angkat&#x27;,3,1,10,&#x27;mm/s&#x27;]],steps:[&#x27;Isi vat dengan resin&#x27;,&#x27;Atur posisi platform&#x27;,&#x27;Paparkan cahaya selektif&#x27;,&#x27;Resin mengalami curing&#x27;,&#x27;Angkat / turunkan platform&#x27;],chips:[&#x27;Resin cair&#x27;,&#x27;Cahaya UV / proyeksi&#x27;,&#x27;Fotopolimerisasi&#x27;],flow:[&#x27;Resin vat preparation&#x27;,&#x27;Selective light exposure&#x27;,&#x27;Photochemical curing&#x27;,&#x27;Platform repositioning&#x27;],application:&#x27;Model detail tinggi, dental, model anatomi, dan prototipe presisi&#x27;,metric:&#x27;Paparan relatif = intensitas × waktu paparan&#x27;,legend:[&#x27;Resin: #c7bce4&#x27;,&#x27;Resin cured: #8064bd&#x27;,&#x27;Cahaya: #f4c542&#x27;]},
+ {id:&#x27;binder&#x27;,short:&#x27;Binder Jet&#x27;,name:&#x27;Binder Jetting&#x27;,color:&#x27;#c17b36&#x27;,material:&#x27;Serbuk + cairan pengikat (binder)&#x27;,mechanism:&#x27;Printhead menyemprotkan tetesan binder secara selektif ke hamparan serbuk. Serbuk yang terikat membentuk geometri lapisan; komponen umumnya memerlukan curing dan/atau sintering lanjutan.&#x27;,params:[[&#x27;Saturasi binder&#x27;,65,20,100,&#x27;%&#x27;],[&#x27;Kecepatan printhead&#x27;,300,50,600,&#x27;mm/s&#x27;],[&#x27;Ketebalan lapisan&#x27;,0.10,0.05,0.25,&#x27;mm&#x27;],[&#x27;Resolusi tetesan&#x27;,40,15,80,&#x27;µm&#x27;]],steps:[&#x27;Ratakan serbuk&#x27;,&#x27;Semprotkan binder selektif&#x27;,&#x27;Ikat partikel serbuk&#x27;,&#x27;Turunkan platform&#x27;,&#x27;Ulangi dan lakukan curing&#x27;],chips:[&#x27;Serbuk&#x27;,&#x27;Tetesan binder&#x27;,&#x27;Curing / sintering&#x27;],flow:[&#x27;Powder spreading&#x27;,&#x27;Binder droplet jetting&#x27;,&#x27;Particle bonding&#x27;,&#x27;Curing / post-process&#x27;],application:&#x27;Cetakan pasir, komponen logam, dan model berwarna&#x27;,metric:&#x27;Binder berlebih dapat memengaruhi detail dan dimensi&#x27;,legend:[&#x27;Serbuk: #c7b9a7&#x27;,&#x27;Binder: #c17b36&#x27;,&#x27;Part terikat: #8b6543&#x27;]},
+ {id:&#x27;jet&#x27;,short:&#x27;Material Jet&#x27;,name:&#x27;Material Jetting&#x27;,color:&#x27;#21a6c7&#x27;,material:&#x27;Tetesan fotopolimer, lilin, atau material khusus&#x27;,mechanism:&#x27;Tetesan material dibentuk dan ditempatkan secara selektif oleh printhead. Material kemudian dipadatkan atau dikeringkan, sering kali dengan bantuan cahaya UV.&#x27;,params:[[&#x27;Frekuensi jetting&#x27;,800,100,1500,&#x27;Hz&#x27;],[&#x27;Kecepatan printhead&#x27;,500,100,1000,&#x27;mm/s&#x27;],[&#x27;Tinggi lapisan&#x27;,0.03,0.01,0.10,&#x27;mm&#x27;],[&#x27;Intensitas curing&#x27;,75,10,100,&#x27;%&#x27;]],steps:[&#x27;Siapkan material pada printhead&#x27;,&#x27;Bentuk tetesan material&#x27;,&#x27;Tempatkan tetesan selektif&#x27;,&#x27;Curing / pemadatan&#x27;,&#x27;Ulangi hingga geometri selesai&#x27;],chips:[&#x27;Tetesan material&#x27;,&#x27;Printhead&#x27;,&#x27;Curing / solidifikasi&#x27;],flow:[&#x27;Material conditioning&#x27;,&#x27;Droplet generation&#x27;,&#x27;Selective deposition&#x27;,&#x27;Solidification / curing&#x27;],application:&#x27;Model multi-material, model warna, dan prototipe detail&#x27;,metric:&#x27;Frekuensi jetting dan kecepatan memengaruhi laju deposisi&#x27;,legend:[&#x27;Platform: #9aaebe&#x27;,&#x27;Tetesan: #21a6c7&#x27;,&#x27;Curing: #f4c542&#x27;]},
+ {id:&#x27;sheet&#x27;,short:&#x27;Sheet Lam.&#x27;,name:&#x27;Sheet Lamination&#x27;,color:&#x27;#a17b4c&#x27;,material:&#x27;Lembaran kertas, polimer, atau logam&#x27;,mechanism:&#x27;Lembaran material ditumpuk dan direkatkan atau disatukan. Tiap lapisan dipotong mengikuti kontur, kemudian lapisan baru ditambahkan.&#x27;,params:[[&#x27;Tekanan laminasi&#x27;,60,10,100,&#x27;%&#x27;],[&#x27;Temperatur bonding&#x27;,90,20,180,&#x27;°C&#x27;],[&#x27;Ketebalan lembar&#x27;,0.15,0.05,0.5,&#x27;mm&#x27;],[&#x27;Kecepatan pemotongan&#x27;,100,20,250,&#x27;mm/s&#x27;]],steps:[&#x27;Posisikan lembar material&#x27;,&#x27;Rekatkan / satukan lembar&#x27;,&#x27;Potong kontur lapisan&#x27;,&#x27;Tambahkan lembar berikutnya&#x27;,&#x27;Ulangi hingga bentuk terbentuk&#x27;],chips:[&#x27;Lembaran&#x27;,&#x27;Bonding / laminasi&#x27;,&#x27;Pemotongan kontur&#x27;],flow:[&#x27;Sheet feeding&#x27;,&#x27;Bonding / lamination&#x27;,&#x27;Contour cutting&#x27;,&#x27;Layer stacking&#x27;],application:&#x27;Prototipe berbahan lembaran dan komponen laminasi&#x27;,metric:&#x27;Kualitas ikatan dan akurasi potong menentukan hasil&#x27;,legend:[&#x27;Lembaran: #c5ad8d&#x27;,&#x27;Ikatan: #a17b4c&#x27;,&#x27;Pemotongan: #e45b55&#x27;]}
+];
+const $=id=&gt;document.getElementById(id);
+let active=0,progress=0,running=false,last=0,elapsed=0,raf=0,params={},speed=.75;
+const canvas=$(&#x27;view&#x27;),ctx=canvas.getContext(&#x27;2d&#x27;);
+function init(){processes.forEach((p,i)=&gt;params[p.id]=p.params.map(x=&gt;x[1]));$(&#x27;speedVal&#x27;).textContent=speed.toFixed(2)+&#x27;×&#x27;;renderTabs();renderCompare();selectProcess(0);bind();}
+function renderTabs(){$(&#x27;tabs&#x27;).innerHTML=processes.map((p,i)=&gt;`&lt;button class=&quot;tab ${i===active?&#x27;active&#x27;:&#x27;&#x27;}&quot; data-i=&quot;${i}&quot;&gt;${p.short}&lt;/button&gt;`).join(&#x27;&#x27;);document.querySelectorAll(&#x27;.tab&#x27;).forEach(b=&gt;b.onclick=()=&gt;selectProcess(+b.dataset.i))}
+function renderCompare(){$(&#x27;compare&#x27;).innerHTML=processes.map(p=&gt;`&lt;tr&gt;&lt;td&gt;&lt;b&gt;${p.name}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${p.mechanism}&lt;/td&gt;&lt;td&gt;${p.material}&lt;/td&gt;&lt;td&gt;${p.params.map(x=&gt;x[0]).join(&#x27;, &#x27;)}&lt;/td&gt;&lt;td&gt;${p.application}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)}
+function selectProcess(i){pause();active=i;progress=0;elapsed=0;renderTabs();const p=processes[i];$(&#x27;sceneTitle&#x27;).textContent=p.name;$(&#x27;principleTitle&#x27;).textContent=&#x27;Prinsip kerja&#x27;;$(&#x27;principle&#x27;).textContent=p.mechanism;$(&#x27;chips&#x27;).innerHTML=p.chips.map(x=&gt;`&lt;span class=&quot;chip&quot;&gt;${x}&lt;/span&gt;`).join(&#x27;&#x27;);$(&#x27;legend&#x27;).innerHTML=p.legend.map(x=&gt;{let [n,c]=x.split(&#x27;: &#x27;);return `&lt;span&gt;&lt;i class=&quot;dot&quot; style=&quot;background:${c}&quot;&gt;&lt;/i&gt;${n}&lt;/span&gt;`}).join(&#x27;&#x27;);$(&#x27;flow&#x27;).innerHTML=p.flow.map((x,j)=&gt;`&lt;div&gt;&lt;b&gt;${String(j+1).padStart(2,&#x27;0&#x27;)} · ${x}&lt;/b&gt;&lt;span&gt;Tahap proses ${j+1}&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;);$(&#x27;insights&#x27;).innerHTML=`&lt;div&gt;&lt;b&gt;${p.material}&lt;/b&gt;&lt;span&gt;Material proses&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;${p.metric}&lt;/b&gt;&lt;span&gt;Hal yang diamati&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;${p.application}&lt;/b&gt;&lt;span&gt;Aplikasi ilustratif&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;${p.steps.length} tahap visual&lt;/b&gt;&lt;span&gt;Urutan simulasi&lt;/span&gt;&lt;/div&gt;`;renderParams();updateUI();draw()}
+function renderParams(){let p=processes[active];$(&#x27;params&#x27;).innerHTML=p.params.map((a,i)=&gt;`&lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;p${i}&quot;&gt;${a[0]} &lt;output id=&quot;v${i}&quot;&gt;${params[p.id][i]} ${a[4]}&lt;/output&gt;&lt;/label&gt;&lt;input id=&quot;p${i}&quot; type=&quot;range&quot; min=&quot;${a[2]}&quot; max=&quot;${a[3]}&quot; step=&quot;${(a[3]-a[2])/100}&quot; value=&quot;${params[p.id][i]}&quot;&gt;&lt;/div&gt;`).join(&#x27;&#x27;);p.params.forEach((a,i)=&gt;$(&#x27;p&#x27;+i).oninput=e=&gt;{params[p.id][i]=+e.target.value;$(&#x27;v&#x27;+i).textContent=fmt(+e.target.value)+&#x27; &#x27;+a[4];draw();updateUI();updateLiveParams()});$(&#x27;paramNote&#x27;).innerHTML=&#x27;&lt;b&gt;&#x27;+p.name+&#x27;&lt;/b&gt;&lt;br&gt;Preset dan rentang slider khusus untuk proses ini. Parameter pada proses lain disimpan terpisah; perubahan di sini tidak mengubah proses lainnya.&#x27;;updateLiveParams()}
+function fmt(v){return Number(v.toFixed(2)).toString()}
+function updateLiveParams(){
+ const p=processes[active], vals=params[p.id];
+ $(&#x27;liveParams&#x27;).innerHTML=p.params.map((a,i)=&gt;`&lt;div&gt;&lt;b&gt;${fmt(vals[i])} ${a[4]}&lt;/b&gt;&lt;span&gt;${a[0]}&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+}
+function shadeColor(hex, amount){
+  // Menggelapkan warna lapisan secara aman untuk visualisasi bertingkat.
+  const clean = hex.replace(&#x27;#&#x27;,&#x27;&#x27;);
+  const full = clean.length===3 ? clean.split(&#x27;&#x27;).map(c=&gt;c+c).join(&#x27;&#x27;) : clean;
+  const num = parseInt(full,16);
+  const clamp = x =&gt; Math.max(0,Math.min(255,x));
+  const r = clamp((num&gt;&gt;16)+amount);
+  const g = clamp(((num&gt;&gt;8)&amp;255)+amount);
+  const b = clamp((num&amp;255)+amount);
+  return &#x27;#&#x27;+[r,g,b].map(x=&gt;x.toString(16).padStart(2,&#x27;0&#x27;)).join(&#x27;&#x27;);
+}
+function bind(){$(&#x27;play&#x27;).onclick=()=&gt;running?pause():play();$(&#x27;step&#x27;).onclick=()=&gt;{pause();progress=Math.min(1,progress+.035);elapsed+=.5;updateUI();draw()};$(&#x27;reset&#x27;).onclick=()=&gt;{pause();progress=0;elapsed=0;updateUI();draw()};$(&#x27;finish&#x27;).onclick=()=&gt;{pause();progress=1;elapsed=processes[active].steps.length*1.6;updateUI();draw()};$(&#x27;defaults&#x27;).onclick=()=&gt;{params[processes[active].id]=processes[active].params.map(x=&gt;x[1]);renderParams();draw();updateUI();updateLiveParams()};$(&#x27;speed&#x27;).oninput=e=&gt;{speed=+e.target.value;$(&#x27;speedVal&#x27;).textContent=speed.toFixed(2)+&#x27;×&#x27;}}
+function play(){if(progress&gt;=1){progress=0;elapsed=0}running=true;$(&#x27;play&#x27;).textContent=&#x27;Ⅱ Jeda simulasi&#x27;;last=0;raf=requestAnimationFrame(tick)}
+function pause(){running=false;cancelAnimationFrame(raf);$(&#x27;play&#x27;).textContent=&#x27;▶ Jalankan simulasi&#x27;}
+function tick(t){
+ if(!running)return;
+ if(!last)last=t;
+ let dt=Math.min((t-last)/1000,.05);
+ last=t;
+ progress=Math.min(1,progress+dt*.095*speed);
+ elapsed+=dt*speed*5;
+ try{
+   updateUI();
+   draw();
+ }catch(err){
+   pause();
+   console.error(&#x27;Kesalahan visualisasi AM Lab:&#x27;,err);
+   $(&#x27;stage&#x27;).textContent=&#x27;Simulasi dihentikan karena kesalahan visualisasi. Periksa konsol browser.&#x27;;
+   return;
+ }
+ if(progress&gt;=1)pause();else raf=requestAnimationFrame(tick);
+}
+function updateUI(){let p=processes[active],pct=Math.round(progress*100),stage=Math.min(p.steps.length-1,Math.floor(progress*p.steps.length));$(&#x27;progress&#x27;).style.width=pct+&#x27;%&#x27;;$(&#x27;percent&#x27;).textContent=pct+&#x27;%&#x27;;$(&#x27;stage&#x27;).textContent=progress&gt;=1?&#x27;Tahap: proses selesai&#x27;:&#x27;Tahap: &#x27;+p.steps[Math.min(stage,p.steps.length-1)];$(&#x27;layerStat&#x27;).textContent=Math.floor(progress*30)+&#x27; / 30&#x27;;$(&#x27;timeStat&#x27;).textContent=elapsed.toFixed(1)+&#x27; s&#x27;;let v=params[p.id];let energy=Math.min(100,Math.round((v[0]/p.params[0][3])*65+(progress*35)));$(&#x27;energyStat&#x27;).textContent=energy+&#x27;%&#x27;;$(&#x27;materialStat&#x27;).textContent=Math.round(progress*100)+&#x27;%&#x27;}
+function iso(x,y,z){return {x:500+(x-y)*.78,y:420+(x+y)*.39-z*.95}}
+function poly(points,fill,stroke=&#x27;#9eb1c2&#x27;,lw=1){ctx.beginPath();points.forEach((p,i)=&gt;{let q=iso(...p);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke()}
+function line3(a,b,color,w=2){let p=iso(...a),q=iso(...b);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function text(s,x,y,size=14,color=&#x27;#35516a&#x27;,align=&#x27;left&#x27;){ctx.font=`600 ${size}px Segoe UI,Arial`;ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(s,x,y)}
+
+function rr(x,y,w,h,r,fill,stroke=&#x27;#8da4b8&#x27;,lw=1){
+ ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();
+ if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke()}
+}
+function labelBox(s,x,y,color=&#x27;#35516a&#x27;){rr(x-5,y-15,ctx.measureText(s).width+10,23,6,&#x27;#ffffffdc&#x27;,&#x27;#dbe6ef&#x27;,1);text(s,x,y+1,12,color)}
+function drawGrid(){
+ ctx.strokeStyle=&#x27;#dce8f1&#x27;;ctx.lineWidth=1;
+ for(let k=0;k&lt;11;k++){ctx.beginPath();ctx.moveTo(65+k*86,465);ctx.lineTo(255+k*52,548);ctx.stroke()}
+}
+function drawPlatform(){
+ poly([[-190,-112,0],[190,-112,0],[190,112,0],[-190,112,0]],&#x27;#aabac8&#x27;,&#x27;#8298aa&#x27;,2);
+ poly([[-190,-112,-24],[190,-112,-24],[190,112,-24],[-190,112,-24]],&#x27;#71899d&#x27;,&#x27;#8298aa&#x27;,2);
+}
+function drawPowderField(){
+ poly([[-180,-105,18],[180,-105,18],[180,105,18],[-180,105,18]],&#x27;#d9e2e9&#x27;,&#x27;#9eafbd&#x27;,1);
+ for(let k=0;k&lt;470;k++){let x=(Math.sin(k*91)*.5+.5)*340-170,y=(Math.cos(k*37)*.5+.5)*195-97,q=iso(x,y,20);ctx.fillStyle=k%5?&#x27;#a9bac8&#x27;:&#x27;#eef3f6&#x27;;ctx.fillRect(q.x,q.y,2.4,2.4)}
+}
+function drawMachineFrame(){
+ ctx.strokeStyle=&#x27;#526d84&#x27;;ctx.lineWidth=12;ctx.lineCap=&#x27;round&#x27;;
+ ctx.strokeRect(205,95,590,330);ctx.lineWidth=5;ctx.strokeStyle=&#x27;#9bb0c1&#x27;;ctx.strokeRect(220,110,560,300);
+}
+function drawPBF(p,v){
+ drawMachineFrame();drawPlatform();drawPowderField();
+ let h=progress*128, top=20+h;
+ // part is a hollow turbine-like cylindrical component, built from visible fused rings
+ for(let z=22;z&lt;top;z+=6){
+  let f=(z-22)/130,rx=46+Math.sin(f*5)*8,ry=28+Math.sin(f*5)*5;
+  ctx.beginPath();let a=iso(-rx,0,z),b=iso(rx,0,z);
+  ctx.ellipse(500,(a.y+b.y)/2,rx*.82,ry*.78,0,0,Math.PI*2);
+  ctx.fillStyle=&#x27;#2878c8&#x27;;ctx.globalAlpha=.25+.65*f;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=&#x27;#155b9f&#x27;;ctx.lineWidth=1;ctx.stroke();
+ }
+ // central bore and radial ribs
+ if(progress&gt;.02){
+  let q=iso(0,0,top);ctx.fillStyle=&#x27;#eaf3f9&#x27;;ctx.beginPath();ctx.ellipse(q.x,q.y,17,9,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle=&#x27;#155b9f&#x27;;ctx.stroke();
+  for(let a=0;a&lt;8;a++){let ang=a*Math.PI/4;line3([18*Math.cos(ang),18*Math.sin(ang),top],[45*Math.cos(ang),45*Math.sin(ang),top],&#x27;#d7efff&#x27;,2)}
+ }
+ // recoater and scanning laser
+ let sx=300+((progress*(v[1]/700)*400)%400);
+ rr(sx-65,145,130,18,5,&#x27;#536e84&#x27;,&#x27;#304d66&#x27;,1);rr(sx-50,164,100,7,3,&#x27;#f39b27&#x27;,null);
+ ctx.strokeStyle=&#x27;#f39b27&#x27;;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx,95);ctx.lineTo(500,iso(0,0,top).y-4);ctx.stroke();
+ ctx.fillStyle=&#x27;#f4c542&#x27;;ctx.beginPath();ctx.arc(500,iso(0,0,top).y-4,4+(v[0]/250)*7,0,Math.PI*2);ctx.fill();
+ labelBox(&#x27;LASER SCAN&#x27;,sx-45,130,&#x27;#a96508&#x27;);labelBox(&#x27;SERBUK LOGAM&#x27;,275,390);
+}
+function drawDED(p,v){
+ drawMachineFrame();drawPlatform();
+ // broad substrate plate
+ poly([[-180,-90,18],[180,-90,18],[180,90,18],[-180,90,18]],&#x27;#8fa6b8&#x27;,&#x27;#5c7489&#x27;,2);
+ // deposited curved wall / repair bead built as stacked parallel tracks
+ let n=Math.floor(progress*18);
+ for(let j=0;j&lt;n;j++){
+  let z=23+j*6;
+  let y=-42+(j%3)*15;
+  line3([-115,y,z],[115,y,z],j%2?&#x27;#f0a23a&#x27;:&#x27;#d97b25&#x27;,3+(v[1]/20)*8);
+ }
+ // multi-axis DED nozzle and powder feed
+ let x=500+Math.sin(progress*(v[2]/12)*5)*55;
+ rr(x-48,90,96,45,8,&#x27;#536f85&#x27;,&#x27;#304d66&#x27;,2);
+ poly([[-28,-12,0],[28,-12,0],[12,-42,0],[-12,-42,0]],&#x27;#e0e8ef&#x27;,&#x27;#8298aa&#x27;,1);
+ ctx.fillStyle=&#x27;#e99020&#x27;;ctx.beginPath();ctx.moveTo(x-18,135);ctx.lineTo(x+18,135);ctx.lineTo(x+6,190);ctx.lineTo(x-6,190);ctx.closePath();ctx.fill();
+ for(let k=0;k&lt;9;k++){ctx.fillStyle=&#x27;#c4ced7&#x27;;ctx.beginPath();ctx.arc(x-36+k*9,195+(k%3)*9,3,0,Math.PI*2);ctx.fill()}
+ let target=iso(0,0,24+n*6);ctx.fillStyle=&#x27;#e45b55&#x27;;ctx.beginPath();ctx.ellipse(target.x,target.y,20,7,0,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle=&#x27;#f39b27&#x27;;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,190);ctx.lineTo(target.x,target.y);ctx.stroke();
+ labelBox(&#x27;POWDER / WIRE FEED&#x27;,x+55,155);labelBox(&#x27;MELT POOL&#x27;,target.x+25,target.y-10,&#x27;#bd4944&#x27;);
+}
+function drawExtrusion(p,v){
+ drawMachineFrame();drawPlatform();
+ // spool and filament path
+ ctx.beginPath();ctx.arc(285,190,57,0,Math.PI*2);ctx.fillStyle=&#x27;#e7eef4&#x27;;ctx.fill();ctx.strokeStyle=&#x27;#71899d&#x27;;ctx.lineWidth=9;ctx.stroke();
+ ctx.beginPath();ctx.arc(285,190,18,0,Math.PI*2);ctx.fillStyle=&#x27;#9fb4c5&#x27;;ctx.fill();
+ ctx.strokeStyle=&#x27;#2e9d72&#x27;;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(285,133);ctx.bezierCurveTo(350,100,390,145,450,155);ctx.stroke();
+ // open cylindrical cup-like print with visible perimeter walls and infill
+ let n=Math.floor(progress*16);
+ for(let j=0;j&lt;n;j++){
+  let z=22+j*(5+v[2]*10);
+  let a=iso(-65,-55,z),b=iso(65,-55,z),c=iso(65,55,z),d=iso(-65,55,z);
+  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.closePath();
+  ctx.strokeStyle=&#x27;#2e9d72&#x27;;ctx.lineWidth=2+(v[0]-170)/30;ctx.stroke();
+  if(j%Math.max(1,Math.round(7-v[3]/18))===0){line3([-55,-35,z],[55,35,z],&#x27;#80cba8&#x27;,1.5);if(v[3]&gt;20)line3([-55,35,z],[55,-35,z],&#x27;#80cba8&#x27;,1.5)}
+ }
+ let q=iso(0,0,22+n*7);
+ // extruder carriage and nozzle
+ rr(435,95,130,48,8,&#x27;#536f85&#x27;,&#x27;#304d66&#x27;,2);rr(465,143,70,22,5,&#x27;#8198aa&#x27;);
+ ctx.fillStyle=&#x27;#e9a33b&#x27;;ctx.beginPath();ctx.moveTo(475,165);ctx.lineTo(525,165);ctx.lineTo(511,207);ctx.lineTo(489,207);ctx.closePath();ctx.fill();
+ ctx.strokeStyle=&#x27;#2e9d72&#x27;;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(500,207);ctx.lineTo(q.x,q.y);ctx.stroke();
+ ctx.fillStyle=&#x27;#2e9d72&#x27;;ctx.beginPath();ctx.arc(q.x,q.y,6,0,Math.PI*2);ctx.fill();
+ labelBox(&#x27;FILAMENT SPOOL&#x27;,220,270);labelBox(&#x27;HOT END / NOZZLE&#x27;,570,170);
+}
+function drawVat(p,v){
+ // vat body and liquid resin
+ rr(230,245,540,220,18,&#x27;#a9bfd0&#x27;,&#x27;#6f8ca5&#x27;,3);
+ ctx.save();ctx.globalAlpha=.58;rr(245,275,510,165,12,&#x27;#9d91ce&#x27;,&#x27;#8064bd&#x27;,1);ctx.restore();
+ // platform suspended and cured detailed lattice-like miniature part
+ let n=Math.floor(progress*16),z=100-n*5;
+ rr(405,105,190,28,5,&#x27;#536f85&#x27;,&#x27;#304d66&#x27;,2);rr(485,130,30,105,5,&#x27;#8298aa&#x27;);
+ poly([[-85,-55,100-n*5],[85,-55,100-n*5],[85,55,100-n*5],[-85,55,100-n*5]],&#x27;#9aaebe&#x27;,&#x27;#657f95&#x27;,2);
+ for(let j=0;j&lt;n;j++){
+  let zz=100-j*5;
+  line3([-70,-40,zz],[70,40,zz],&#x27;#8064bd&#x27;,2);
+  line3([-70,40,zz],[70,-40,zz],&#x27;#b4a6df&#x27;,2);
+ }
+ // UV light rays and projector
+ rr(440,65,120,30,7,&#x27;#596f83&#x27;,&#x27;#304d66&#x27;,2);
+ ctx.strokeStyle=&#x27;#f4c542&#x27;;ctx.lineWidth=1+(v[0]*v[1]/1200)*5;ctx.setLineDash([7,6]);ctx.beginPath();ctx.moveTo(500,95);ctx.lineTo(500,260);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle=&#x27;#f4c542&#x27;;ctx.beginPath();ctx.arc(500,260,9,0,Math.PI*2);ctx.fill();
+ labelBox(&#x27;UV / DLP PROJECTOR&#x27;,565,85,&#x27;#92701b&#x27;);labelBox(&#x27;RESIN VAT&#x27;,260,455,&#x27;#8064bd&#x27;);
+}
+function drawBinder(p,v){
+ drawMachineFrame();drawPlatform();drawPowderField();
+ // green-sand mold / bonded powder block with stepped cavity
+ let n=Math.floor(progress*13);
+ for(let j=0;j&lt;n;j++){
+  let z=22+j*8;
+  poly([[-75,-55,z],[75,-55,z],[75,55,z],[-75,55,z]],j%2?&#x27;#b88b59&#x27;:&#x27;#c7a77d&#x27;,&#x27;#8b6543&#x27;,.7);
+ }
+ // printhead carriage with multiple binder jets
+ let x=260+progress*450;
+ rr(x-70,115,140,35,7,&#x27;#536f85&#x27;,&#x27;#304d66&#x27;,2);
+ for(let k=0;k&lt;7;k++){
+  let dx=x-48+k*16;ctx.fillStyle=&#x27;#c17b36&#x27;;ctx.fillRect(dx-4,150,8,22);
+  ctx.fillStyle=&#x27;#c17b36&#x27;;ctx.beginPath();ctx.arc(dx,180+(k%2)*6,3,0,Math.PI*2);ctx.fill();
+ }
+ // binder droplets
+ for(let k=0;k&lt;Math.round(6+v[0]*.22);k++){let dx=x-55+(k%9)*14,dy=205+(k%3)*12;ctx.fillStyle=&#x27;#b66c2c&#x27;;ctx.beginPath();ctx.arc(dx,dy,1.5+v[0]/35,0,Math.PI*2);ctx.fill()}
+ labelBox(&#x27;BINDER PRINTHEAD&#x27;,x-55,100);labelBox(&#x27;POWDER BED&#x27;,260,390);
+}
+function drawMaterialJet(p,v){
+ drawMachineFrame();drawPlatform();
+ // multi-material stepped model with three colored material zones
+ let n=Math.floor(progress*15);
+ const cols=[&#x27;#21a6c7&#x27;,&#x27;#8064bd&#x27;,&#x27;#e9907b&#x27;];
+ for(let j=0;j&lt;n;j++){
+  let z=22+j*(5+v[2]*10);
+  poly([[-78,-55,z],[78,-55,z],[78,55,z],[-78,55,z]],cols[j%3],&#x27;#ffffff&#x27;,.7);
+  if(j%3===0){line3([-65,-40,z+1],[65,40,z+1],&#x27;#e6fbff&#x27;,1.5)}
+ }
+ // wide printhead with individual jet nozzles
+ rr(330,105,340,45,9,&#x27;#536f85&#x27;,&#x27;#304d66&#x27;,2);
+ for(let k=0;k&lt;11;k++){
+  let x=350+k*28;ctx.fillStyle=cols[k%3];ctx.fillRect(x-5,150,10,25);
+  for(let d=0;d&lt;Math.max(1,Math.round(v[0]/300));d++){ctx.beginPath();ctx.arc(x,190+d*7+(k%2)*4,2+v[0]/1000,0,Math.PI*2);ctx.fillStyle=cols[k%3];ctx.fill()}
+ }
+ // UV curing lamps
+ rr(690,170,34,100,6,&#x27;#f4c542&#x27;,&#x27;#b78d22&#x27;,1);rr(276,170,34,100,6,&#x27;#f4c542&#x27;,&#x27;#b78d22&#x27;,1);
+ labelBox(&#x27;MULTI-NOZZLE ARRAY&#x27;,395,92);labelBox(&#x27;UV CURING&#x27;,700,290,&#x27;#92701b&#x27;);
+}
+function drawSheet(p,v){
+ drawPlatform();
+ // visible stack of laminated sheets with alternating layers
+ let n=Math.floor(progress*17);
+ for(let j=0;j&lt;n;j++){
+  let z=20+j*(3+v[2]*20);
+  poly([[-105,-72,z],[105,-72,z],[105,72,z],[-105,72,z]],j%2?&#x27;#d8c19c&#x27;:&#x27;#bda17b&#x27;,&#x27;#8f7552&#x27;,1);
+  // contour cutout in each sheet
+  if(j&gt;2){let q=iso(0,0,z+1);ctx.fillStyle=&#x27;#f4f7fa&#x27;;ctx.beginPath();ctx.ellipse(q.x,q.y,25,13,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle=&#x27;#a17b4c&#x27;;ctx.stroke()}
+ }
+ // feed roll and pressure roller
+ ctx.beginPath();ctx.arc(270,175,42,0,Math.PI*2);ctx.fillStyle=&#x27;#c9b18e&#x27;;ctx.fill();ctx.strokeStyle=&#x27;#8f7552&#x27;;ctx.lineWidth=6;ctx.stroke();
+ rr(370,115,260,25+(v[0]/100)*30,12,&#x27;#71899d&#x27;,&#x27;#526b82&#x27;,2);
+ ctx.beginPath();ctx.arc(500,185,30,0,Math.PI*2);ctx.fillStyle=&#x27;#9aaebe&#x27;;ctx.fill();ctx.strokeStyle=&#x27;#526b82&#x27;;ctx.lineWidth=5;ctx.stroke();
+ // laser / knife contour
+ ctx.strokeStyle=&#x27;#e45b55&#x27;;ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(650,110);ctx.lineTo(650,255);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle=&#x27;#e45b55&#x27;;ctx.beginPath();ctx.moveTo(640,255);ctx.lineTo(660,255);ctx.lineTo(650,275);ctx.closePath();ctx.fill();
+ labelBox(&#x27;SHEET FEED&#x27;,215,115);labelBox(&#x27;LAMINATION ROLLER&#x27;,430,95);labelBox(&#x27;CONTOUR CUTTER&#x27;,675,290,&#x27;#bd4944&#x27;);
+}
+function draw(){
+ let p=processes[active],id=p.id,v=params[p.id],W=canvas.width,H=canvas.height;
+ ctx.clearRect(0,0,W,H);ctx.save();ctx.scale(W/1000,H/620);
+ drawGrid();
+ text(p.name,40,42,21,&#x27;#17365d&#x27;);
+ text(&#x27;Tahap visual: &#x27;+(progress&gt;=1?&#x27;selesai&#x27;:p.steps[Math.min(p.steps.length-1,Math.floor(progress*p.steps.length))]),40,68,13,&#x27;#536f87&#x27;);
+ switch(id){
+  case &#x27;pbf&#x27;:drawPBF(p,v);break;
+  case &#x27;ded&#x27;:drawDED(p,v);break;
+  case &#x27;ext&#x27;:drawExtrusion(p,v);break;
+  case &#x27;vat&#x27;:drawVat(p,v);break;
+  case &#x27;binder&#x27;:drawBinder(p,v);break;
+  case &#x27;jet&#x27;:drawMaterialJet(p,v);break;
+  case &#x27;sheet&#x27;:drawSheet(p,v);break;
+ }
+ text(&#x27;MEKANISME KHUSUS: &#x27;+p.short.toUpperCase(),500,555,12,&#x27;#526b82&#x27;,&#x27;center&#x27;);
+ text(&#x27;PARAMETER AKTIF: &#x27;+p.params.map((a,i)=&gt;a[0]+&#x27; &#x27;+fmt(v[i])+a[4]).join(&#x27;  |  &#x27;),500,585,10,&#x27;#526b82&#x27;,&#x27;center&#x27;);
+ ctx.restore();
+}
+
+init();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></section>
+<section class="panel" id="assessment"><h2>Evaluasi Pembelajaran</h2><p>Jawab soal pilihan ganda. Skor dihitung otomatis. Identitas dan refleksi dapat dicetak ke PDF.</p><div id="questions"></div><div class="actions no-print"><button onclick="grade()">Periksa jawaban</button><button class="secondary" onclick="window.print()">Ekspor PDF / Cetak</button></div><div id="score" class="callout">Belum dinilai.</div><h3>Refleksi integratif</h3><label>Bandingkan dua teknologi manufaktur untuk satu produk industri Gresik. Bahas material, mekanisme, parameter, kualitas, efisiensi, dan risiko.</label><textarea id="reflection" rows="5"></textarea></section>
+<section class="panel" id="references"><h2>Referensi Utama</h2><ol><li>Zhao, X., Asad, W., Majumder, S., & Zhu, C. (2025). <i>Principles of Advanced Manufacturing for Engineers</i>. Clemson University Press, SCALE imprint. ISBN 978-1-63804-209-9. CC BY-NC 4.0. <a href="https://open.clemson.edu/manufacturing/1/" target="_blank">Buku open access Clemson</a>.</li><li>ISO/ASTM (2021). <i>ISO/ASTM 52900: Additive manufacturing—General principles—Fundamentals and vocabulary</i>. <a href="https://www.iso.org/standard/74514.html" target="_blank">ISO</a>.</li><li>Gibson, I., Rosen, D., Stucker, B., & Khorasani, M. (2021). <i>Additive Manufacturing Technologies</i> (3rd ed.). Springer. <a href="https://doi.org/10.1007/978-3-030-56127-7">DOI</a>.</li><li>Groover, M. P. (2020). <i>Fundamentals of Modern Manufacturing: Materials, Processes, and Systems</i> (7th ed.). Wiley.</li><li>Kalpakjian, S., & Schmid, S. R. (2014). <i>Manufacturing Engineering and Technology</i> (7th ed.). Pearson.</li><li>NIST. <i>Additive Manufacturing Technologies</i>. <a href="https://www.nist.gov/additive-manufacturing/research-areas/technologies">NIST</a>.</li></ol><div class="callout"><b>Catatan akademik:</b> buku Clemson menjadi sumber utama yang ditetapkan. Uraian, persamaan ringkas, kasus, dan simulator merupakan sintesis pembelajaran yang diselaraskan dengan RPS. Cocokkan nomor bab/halaman pada PDF sebelum menambahkan sitasi halaman.</div></section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const topics=[["Mg 1", "Karakter dan Sifat Material", "Struktur atom, ikatan, komposisi, mikrostruktur, sifat mekanik, termal, fisik, dan kimia menentukan pemilihan material dan kapabilitas proses.", "Pilih material komponen yang menerima beban, temperatur, korosi, dan keausan. Bandingkan baja, aluminium, polimer, dan komposit.", "Kekuatan tarik; kekerasan; temperatur lebur; konduktivitas; densitas."], ["Mg 2", "Solidifikasi pada Pengecoran Logam", "Solidifikasi meliputi nukleasi dan pertumbuhan kristal/dendrit. Undercooling, gradien temperatur, dan laju pendinginan memengaruhi ukuran butir, segregasi, porositas, dan penyusutan. Pembekuan terarah menuju riser membantu feeding.", "Evaluasi arah pembekuan, posisi riser, ketebalan dinding, dan risiko shrinkage cavity pada rumah pompa cor.", "Temperatur tuang; temperatur cetakan; waktu pembekuan; modulus coran; ukuran riser."], ["Mg 3", "Perpindahan Panas pada Pengecoran", "Panas berpindah melalui konduksi dalam logam/cetakan, konveksi antarmuka, dan radiasi. Laju ekstraksi panas menentukan waktu pembekuan dan gradien termal. Aturan Chvorinov menghubungkan waktu pembekuan dengan rasio volume terhadap luas permukaan.", "Analisis pengaruh temperatur cetakan dan modulus coran terhadap waktu pembekuan dan lokasi cacat.", "Koefisien perpindahan panas; temperatur tuang; temperatur cetakan; volume; luas permukaan."], ["Mg 4", "Pemotongan Material", "Pemesinan menghilangkan material melalui deformasi geser dan pembentukan geram. Gaya, gesekan, temperatur, material pahat, geometri pahat, dan kondisi pemotongan menentukan keausan flank/crater, chipping, dan built-up edge.", "Analisis pembentukan geram pada pembubutan baja dan penyebab kenaikan gaya potong serta keausan pahat.", "Kecepatan potong; feed; depth of cut; sudut pahat; material pahat."], ["Mg 5", "Parameter Pemesinan Perkakas", "Kecepatan potong, feed, dan kedalaman potong menentukan MRR, gaya, daya, temperatur, kekasaran, dan umur pahat. Hubungan turning: n=1000Vc/(πD); MRR≈Vc·f·ap dengan satuan konsisten.", "Hitung putaran spindle dan MRR, bandingkan dua set parameter dari sisi produktivitas dan risiko kualitas.", "Vc; feed; depth; diameter benda kerja; daya spindle; umur pahat."], ["Mg 6", "Kualitas Produk dan Kinerja Proses", "Kualitas dipengaruhi kekakuan sistem, runout, getaran, defleksi, coolant, kondisi pahat, dan strategi lintasan. Evaluasi dimensi, Ra, burr, roundness, cycle time, scrap, dan kapabilitas proses.", "Analisis permukaan kasar dan dimensi oversize; susun diagnosis sebab-akibat dan rencana verifikasi.", "Ra; toleransi; cycle time; tool wear; runout; feed; cutting speed."], ["Mg 7", "Prinsip Pengelasan", "Pengelasan menyambung material melalui panas, tekanan, atau keduanya. Zona utama: weld metal, fusion boundary, HAZ, dan base metal. Heat input, laju pendinginan, komposisi, shielding, dan desain sambungan memengaruhi penetrasi, distorsi, retak, dan porositas.", "Pilih metode dan parameter awal pengelasan pelat; identifikasi risiko lack of fusion, porosity, dan distortion.", "Arus; tegangan; kecepatan las; efisiensi termal; gas pelindung; heat input."], ["Mg 8", "Evaluasi Tengah Semester", "Evaluasi integratif Mg 1–7: material, solidifikasi, perpindahan panas, pemotongan, parameter pemesinan, kualitas, dan joining. Mahasiswa menjelaskan rantai parameter–mekanisme–cacat–kinerja.", "Buat keputusan proses untuk satu komponen dengan justifikasi teknis dan indikator kualitas.", "Material; temperatur; cutting parameters; heat input; kualitas; biaya."], ["Mg 9", "Bulk Forming dan Sheet Metal Forming", "Bulk forming mencakup forging, rolling, extrusion, drawing dengan deformasi plastis besar. Sheet forming meliputi bending, deep drawing, stretching, blanking. Pemilihan mempertimbangkan geometri, gaya, tooling, springback, dan formability.", "Bandingkan forging dan sheet forming untuk dua geometri serta identifikasi kebutuhan tooling dan gaya.", "Tegangan alir; rasio reduksi; gaya tekan; blank holder force; tebal sheet."], ["Mg 10", "Deformasi Plastis", "Deformasi plastis terjadi ketika tegangan melampaui batas luluh. Kurva tegangan-regangan, strain hardening, laju regangan, temperatur, dan kondisi tegangan menentukan respons material. Tresca dan von Mises memprediksi awal luluh multiaxial.", "Hitung tegangan ekuivalen von Mises/Tresca dari keadaan tegangan dan tentukan awal luluh.", "σx; σy; σz; τxy; tegangan luluh; koefisien pengerasan."], ["Mg 11", "Sheet Forming: Geometri dan Efisiensi", "Bending dipengaruhi radius, ketebalan, springback, dan bend allowance. Deep drawing dipengaruhi blank-holder force, drawing ratio, pelumasan, dan anisotropi. Cacat: wrinkling, tearing, earing, thinning, springback. Efisiensi meliputi utilisasi material, cycle time, dan scrap.", "Evaluasi bracket sheet metal: risiko tearing/wrinkling, blank holder, dan strategi mengurangi scrap.", "Tebal sheet; radius punch/die; blank holder force; clearance; draw ratio."], ["Mg 12", "Teknologi Additive Manufacturing", "AM membangun objek dari data digital melalui penambahan material bertahap. Alur: CAD, orientasi, support, slicing, build, cleaning, post-processing, inspeksi. Seleksi berdasarkan geometri, material, toleransi, volume, fungsi, dan biaya total.", "Pilih kategori AM untuk komponen dengan saluran internal, kebutuhan ringan, toleransi, dan volume tertentu.", "Material; layer thickness; orientasi; energi; feed rate; support; build time."], ["Mg 13", "Vat Photopolymerization dan Klasifikasi AM", "VPP mengeraskan resin dengan cahaya selektif. Exposure, intensitas, layer thickness, lift/peel, temperatur, washing, dan post-cure memengaruhi detail, dimensi, dan sifat. Bandingkan VPP dengan enam kategori AM lainnya.", "Rancang percobaan exposure dan layer height untuk model dental tanpa over-curing.", "Exposure; intensitas; layer height; lift speed; resin; post-cure."], ["Mg 14", "Laser-Based: Cutting, Welding, Surface Modification", "Laser memusatkan energi melalui absorpsi radiasi. Cutting memisahkan material dengan pemanasan/penguapan dan gas bantu; welding membentuk melt pool; surface modification mencakup hardening, cladding, remelting, texturing. Fokus, power density, speed, gas, absorptivitas menentukan hasil.", "Bandingkan kebutuhan laser cutting, welding, dan cladding untuk material/ketebalan berbeda; identifikasi HAZ dan distorsi.", "Laser power; spot size; fokus; travel speed; assist gas; absorptivity."], ["Mg 15", "Evaluasi Alternatif Laser-Based Manufacturing", "Evaluasi laser mempertimbangkan kualitas potong/sambungan/permukaan, HAZ, produktivitas, energi, keselamatan, investasi, pemeliharaan, otomasi, dan kebutuhan industri. Matriks berbobot dapat membantu memilih alternatif.", "Buat matriks keputusan laser cutting, welding, atau surface treatment dibanding proses konvensional untuk industri Gresik.", "Power; speed; kerf; HAZ; cycle time; energy/part; capex; OEE."]];
+const amFullReading = `<h2>ADDITIVE MANUFACTURING PROCESSES</h2>
+<p>Klasifikasi, prinsip kerja, parameter proses, dan aplikasi industri</p>
+<p>Bahan Ajar 1 Pertemuan | Mata Kuliah Proses Manufaktur</p>
+<h2>A. Capaian Pembelajaran Pertemuan</h2>
+<p>Setelah mengikuti pertemuan ini, mahasiswa diharapkan mampu menjelaskan prinsip dasar additive manufacturing (AM), mengidentifikasi tujuh klasifikasi proses AM, membedakan pendekatan additive, subtractive, formative, dan hybrid, serta menganalisis prinsip kerja, material, parameter, keunggulan, keterbatasan, dan aplikasi empat proses AM yang dibahas secara mendalam dalam sumber utama.</p>
+<p>Indikator ketercapaian: (1) menjelaskan pembentukan benda secara layer-by-layer dari model digital; (2) mengelompokkan proses berdasarkan mekanisme penempatan dan pengikatan material; (3) menjelaskan hubungan parameter proses dengan kualitas produk; (4) memilih teknologi secara argumentatif berdasarkan geometri, material, akurasi, volume produksi, dan kebutuhan pascaproses.</p>
+<h2>B. Pengantar dan Prinsip Dasar Additive Manufacturing</h2>
+<p>Additive manufacturing, yang umum dikenal sebagai 3D printing, merupakan pendekatan manufaktur yang membentuk komponen dengan menambahkan dan mengikat material secara bertahap berdasarkan data model tiga dimensi. Geometri produk diuraikan menjadi irisan penampang, kemudian mesin membangun setiap irisan secara berurutan hingga terbentuk benda tiga dimensi. Prinsip ini berbeda dari proses konvensional yang memulai produksi dari bahan awal berukuran lebih besar, kemudian membuang atau membentuk material untuk memperoleh geometri akhir.</p>
+<p>ASTM F2792-12a sebagaimana dikutip dalam bab sumber mendefinisikan AM sebagai proses penyambungan material untuk membuat objek dari data model 3D, umumnya lapis demi lapis, sebagai kebalikan dari metodologi subtractive. Definisi tersebut menegaskan tiga elemen teknis: data geometri digital, mekanisme penambahan atau pengikatan material, dan pembentukan berlapis. Dengan demikian, AM bukan sekadar penggunaan printer, melainkan integrasi desain digital, persiapan data, pengendalian mesin, karakteristik material, dan pascaproses.</p>
+<p>Secara rekayasa, keberhasilan AM tidak hanya ditentukan oleh apakah bentuk dapat dicetak. Kualitas juga dipengaruhi oleh stabilitas proses, ikatan antarlapisan atau antarpartikel, sifat material, orientasi bangun, akurasi dimensi, kondisi permukaan, serta kebutuhan perlakuan setelah pencetakan. Bab sumber menempatkan fleksibilitas geometri, pengurangan limbah material, dan kustomisasi sebagai karakteristik penting AM, khususnya untuk industri aerospace, otomotif, kesehatan, dan produk konsumen.</p>
+<p>Gambar 1. Tujuh kelompok proses additive manufacturing menurut klasifikasi ASTM yang dirangkum dalam bab sumber.</p>
+<h2>C. Tujuh Klasifikasi Additive Manufacturing</h2>
+<p>Kerangka klasifikasi ASTM dalam dokumen membagi AM menjadi tujuh kelompok berdasarkan cara material ditempatkan dan mekanisme pembentuk ikatannya. Perbedaan klasifikasi bukan semata nama mesin, melainkan perbedaan mendasar pada bentuk bahan baku, sumber energi atau agen pengikat, serta mekanisme konsolidasi material.</p>
+<p>Tabel 1 menunjukkan bahwa istilah 3D printing mencakup mekanisme yang sangat beragam. PBF dan DED sama-sama menggunakan energi termal, tetapi PBF memproses serbuk yang telah disebarkan pada powder bed, sedangkan DED memasukkan material ke melt pool saat energi diberikan. Material extrusion mengandalkan aliran material melalui nozzle. VPP mengubah resin cair melalui reaksi kimia yang dipicu cahaya. Binder jetting menggunakan cairan pengikat pada serbuk, sementara material jetting menempatkan tetesan material bangun. Sheet lamination menyatukan lembaran material.</p>
+<p>Dokumen menyajikan pembahasan mendalam pada VPP, PBF, DED, dan material extrusion. Tiga klasifikasi lain—binder jetting, material jetting, dan sheet lamination—dijelaskan terutama pada tingkat klasifikasi dan perbandingan dalam tabel. Oleh sebab itu, kedalaman uraian pada bahan ajar ini mengikuti tingkat pembahasan yang tersedia pada sumber, bukan menganggap ketujuh kelompok memperoleh pembahasan teknis yang sama panjang.</p>
+<h2>D. Evolusi Teknologi Additive Manufacturing</h2>
+<p>Akar konseptual AM ditelusuri hingga akhir abad ke-19, sedangkan era modernnya berkembang pada dekade 1980-an. Charles Hull mengajukan paten perangkat stereolithography pada 1984, kemudian mendirikan 3D Systems pada 1986 dan mengomersialkan teknologi pencetakan 3D awal. Pada 1988, Scott Crump menemukan fused deposition modeling (FDM), yang kemudian berkaitan dengan pendirian Stratasys. Pada periode yang sama, selective laser sintering (SLS) dikembangkan oleh Carl Deckard dan Joseph Beaman di University of Texas at Austin.</p>
+<p>Pada dekade 1990-an, teknologi AM bertambah dan penggunaannya meluas terutama untuk rapid prototyping. Namun, biaya tinggi dan keterbatasan teknis membuat pemanfaatannya masih didominasi lingkungan industri. Awal 2000-an menjadi fase transisi melalui peningkatan reliabilitas proses dan sifat material. Berakhirnya masa perlindungan sejumlah paten turut meningkatkan kompetisi dan mempercepat pengembangan teknologi.</p>
+<p>Sekitar 2009, berakhirnya sejumlah paten FDM mendorong perkembangan RepRap, sebuah inisiatif open-source untuk mengembangkan printer 3D yang dapat mereplikasi komponennya sendiri. Perkembangan ini memperluas akses printer desktop bagi institusi pendidikan, usaha kecil, dan pengguna individual. Dalam dekade berikutnya, AM berkembang dari teknologi prototipe menuju produksi komponen fungsional, tooling, dan mass customization. Riset mutakhir yang dicatat dalam sumber berfokus pada multi-material printing, functionally graded materials, process monitoring, standardisasi, kualifikasi, dan integrasi AM ke alur manufaktur konvensional.</p>
+<h2>E. Perbandingan Additive, Subtractive, Formative, dan Hybrid Manufacturing</h2>
+<p>Pemilihan proses manufaktur perlu mempertimbangkan karakteristik produk dan sistem produksi, bukan hanya kemampuan mesin menghasilkan bentuk. Subtractive manufacturing dimulai dari blok atau benda kerja padat, kemudian material dibuang melalui milling, turning, drilling, atau electrical discharge machining (EDM). Proses ini umumnya unggul dalam akurasi dimensi dan kualitas permukaan dibandingkan sebagian besar proses AM, serta memanfaatkan material rekayasa dengan karakteristik kinerja yang telah dikenal. Keterbatasannya mencakup timbulan limbah, kesulitan menghasilkan geometri internal kompleks, serta kebutuhan tooling dan fixturing.</p>
+<p>Formative manufacturing mencakup casting, forging, injection molding, dan thermoforming. Material dibentuk melalui penuangan ke cetakan atau pemberian tekanan yang menghasilkan deformasi plastis. Setelah tooling tersedia, proses ini dapat sangat ekonomis untuk produksi massal. Sebaliknya, investasi awal tooling relatif besar dan kebebasan desain lebih terbatas, sehingga produksi volume rendah atau produk yang sangat terkustomisasi dapat menjadi kurang ekonomis.</p>
+<p>AM menonjol pada geometri kompleks seperti saluran internal, undercut, dan struktur lattice. Kebebasan desain memungkinkan topology optimization, integrasi fungsi, serta penggabungan beberapa komponen menjadi satu bagian. Ketiadaan tooling khusus dapat mendukung produksi volume rendah hingga menengah dan kustomisasi. Akan tetapi, kualitas permukaan, toleransi, sifat mekanik, produktivitas, dan kebutuhan pascaproses tetap perlu dievaluasi sesuai teknologi yang digunakan.</p>
+<p>Hybrid manufacturing menggabungkan penambahan material dengan pemesinan presisi. Sebagai contoh, komponen dibangun mendekati bentuk akhir melalui AM, kemudian permukaan kritis dimesin untuk mencapai toleransi dan kualitas permukaan yang ditentukan. Integrasi ini memanfaatkan kebebasan geometri dan efisiensi material AM sekaligus memanfaatkan akurasi dan kualitas permukaan proses subtractive.</p>
+<p>Matriks keputusan yang dinyatakan sumber mencakup volume produksi, kompleksitas geometri, kebutuhan material, toleransi dimensi, spesifikasi permukaan, dan keberlanjutan sepanjang siklus hidup. Dalam praktik rekayasa manufaktur, keenam faktor tersebut perlu dianalisis bersama. Komponen dengan saluran internal rumit tetapi memiliki bidang dudukan presisi, misalnya, dapat dipertimbangkan untuk dibuat secara near-net-shape melalui AM dan diselesaikan melalui machining pada bidang fungsional.</p>
+<h2>F. Empat Proses AM yang Dibahas Mendalam</h2>
+<p>Gambar 2. Penyederhanaan alur mekanisme empat proses yang dijelaskan rinci dalam sumber.</p>
+<h3>F.1 Vat Photopolymerization (VPP)</h3>
+<p>Vat photopolymerization bekerja dengan mengeraskan resin cair fotosensitif melalui paparan cahaya yang terkontrol. Resin mengandung photoinitiator, monomer, dan aditif. Ketika photoinitiator menyerap foton dengan energi dan panjang gelombang yang sesuai, spesies reaktif—misalnya radikal bebas atau kation—terbentuk dan memulai reaksi berantai. Monomer kemudian berpolimerisasi dan membentuk ikatan silang (cross-linking), sehingga wilayah resin yang terpapar berubah dari cair menjadi padat. Formulasi resin dapat disesuaikan untuk memengaruhi kedalaman curing, kinetika reaksi, sifat mekanik, dan kebutuhan pascaproses.</p>
+<p>Tiga konfigurasi yang dibahas adalah stereolithography (SLA), digital light processing (DLP), dan continuous liquid interface production (CLIP). SLA menggunakan laser ultraviolet yang diarahkan oleh sistem galvanometer untuk menelusuri pola penampang. Karena laser memindai jalur secara berurutan, detail lateral dapat tinggi, tetapi waktu proses dipengaruhi luas area yang harus dipindai. Setelah satu lapisan dikuring, platform bergerak bertahap dan resin baru disiapkan untuk lapisan berikutnya.</p>
+<p>DLP menggunakan digital micromirror device untuk memproyeksikan satu penampang lapisan secara simultan. Setiap micromirror berperan sebagai piksel yang menentukan area resin yang menerima cahaya. Pendekatan paralel ini dapat memperpendek waktu proses dibandingkan pemindaian laser SLA, terutama untuk penampang yang luas. Resolusi lateral dipengaruhi ukuran piksel proyektor; sumber menyebut sistem modern dapat mencapai resolusi di bawah 50 mikrometer.</p>
+<p>CLIP menggunakan membran permeabel oksigen di dasar vat untuk membentuk dead zone, yaitu lapisan tipis resin yang tidak terkuring di antara area curing dan dasar vat. Antarmuka cair yang kontinu memungkinkan komponen terangkat secara berkelanjutan, sehingga tahapan recoating terpisah pada proses konvensional dapat dikurangi. Sumber mengaitkan pendekatan ini dengan peningkatan kecepatan dan pengurangan tegangan mekanis selama pembangunan.</p>
+<p>Material VPP umumnya menggunakan kimia akrilat atau metakrilat yang mengalami polimerisasi radikal bebas, atau epoksi yang mengalami mekanisme kationik. Aditif digunakan untuk mengatur reaktivitas, viskositas, penetrasi cahaya, penyusutan, dan sifat mekanik. Contoh material khusus meliputi resin fleksibel, resin berisi keramik yang dapat diproses lanjut menjadi komponen keramik, castable resin untuk perhiasan dan kedokteran gigi, serta material biokompatibel.</p>
+<p>Parameter kunci VPP mencakup exposure energy, ketebalan lapisan, orientasi build, support structures, dan pascaproses. Energi paparan yang terlalu rendah menyebabkan curing tidak sempurna dan sifat mekanik yang buruk. Energi berlebih dapat menimbulkan overcuring ke wilayah di sekitarnya dan menurunkan akurasi dimensi. Lapisan lebih tipis meningkatkan resolusi sumbu Z dan kualitas permukaan, tetapi menambah waktu pembangunan. Orientasi menentukan kebutuhan support, kontak support pada permukaan, waktu proses, dan anisotropi mekanik. Pascaproses umumnya meliputi pelepasan support, pencucian resin yang belum terkuring, dan post-curing menggunakan UV dan/atau panas.</p>
+<p>Aplikasi yang dicantumkan meliputi surgical guides, model dental, aligners, hearing-aid shells, pola untuk investment casting, prototipe produk konsumen, perangkat mikrofluida, waveguides, micro-lenses, dan optical sensors. Keunggulan utama VPP adalah resolusi dan kualitas permukaan yang baik. Keterbatasannya mencakup overcuring, biaya material, kebutuhan pascaproses, dan keterbatasan komposisi material pada konfigurasi tertentu.</p>
+<h3>F.2 Powder Bed Fusion (PBF)</h3>
+<p>Powder bed fusion merupakan keluarga proses AM yang mengonsolidasikan area tertentu pada lapisan serbuk dengan energi termal. Secara umum, serbuk disebarkan pada build platform, sumber energi diarahkan ke area sesuai geometri penampang, platform turun secara bertahap, kemudian lapisan serbuk baru disebarkan. Siklus ini diulang hingga komponen selesai. Karena material serbuk yang tidak terfusi mengelilingi bagian yang dibangun, serbuk tersebut dapat berperan sebagai penyangga bagi geometri tertentu; namun pengelolaan dan pemulihan serbuk tetap menjadi bagian penting dari operasi.</p>
+<p>Mekanisme ikatan pada PBF mencakup solid-state sintering, liquid-phase sintering, dan full melting. Pada solid-state sintering, difusi atom pada kontak partikel membentuk necking tanpa menghilangkan seluruh batas partikel. Pada liquid-phase sintering, sebagian komponen melebur dan membentuk fase cair yang membantu densifikasi. Pada full melting, serbuk berubah menjadi melt pool dan membeku menjadi struktur padat. Mekanisme yang terjadi memengaruhi mikrostruktur, sifat mekanik, dan karakteristik permukaan.</p>
+<p>Pada metal PBF, selective laser melting (SLM) menggunakan laser berdaya tinggi untuk melebur serbuk logam. Sumber mencantumkan rentang daya laser tipikal 200–1000 W, ketebalan lapisan 20–100 mikrometer, dan diameter spot 50–200 mikrometer, bergantung sistem dan kebutuhan resolusi. Pendinginan yang sangat cepat, sekitar 10³–10⁶ K/s, dapat menghasilkan struktur butir halus dan fase metastabil. Parameter utama adalah laser power, scan speed, hatch spacing, dan layer thickness. Energi yang tidak memadai dapat menghasilkan lack-of-fusion, sedangkan energi berlebih dapat menimbulkan keyholing porosity, spatter, dan vaporisasi.</p>
+<p>Electron beam melting (EBM) menggunakan berkas elektron sebagai sumber energi dan beroperasi dalam vakum. Sumber menyebut temperatur ruang proses sekitar 700–1000°C, tegangan percepatan sekitar 60 kV, arus berkas 5–30 mA, dan diameter berkas 200–500 mikrometer. Temperatur ruang yang tinggi dapat mengurangi tegangan sisa, sedangkan vakum membantu mencegah oksidasi, khususnya pada material reaktif seperti titanium. Trade-off yang dicatat meliputi resolusi yang lebih rendah dan permukaan yang lebih kasar dibandingkan pendekatan laser.</p>
+<p>Pada polymer PBF, SLS menggunakan laser CO₂ untuk menyinter serbuk polimer. PA12 merupakan material yang banyak digunakan karena jendela proses, sifat mekanik, dan ketahanan kimianya. Material lain yang disebutkan meliputi PA11, PA6, elastomer termoplastik, polypropylene, polystyrene, PEEK, dan PEK. Parameter proses meliputi laser power, scan speed, scan spacing, layer thickness, dan bed temperature. Sumber mencatat komponen SLS polimer umumnya memiliki porositas sekitar 4–8%, berkaitan dengan koalesensi partikel yang tidak sepenuhnya dan tidak adanya tekanan eksternal.</p>
+<p>Multi Jet Fusion (MJF) menggunakan array inkjet untuk meletakkan fusion agent dan detailing agent pada powder bed. Fusion agent meningkatkan penyerapan energi inframerah, sedangkan detailing agent menghambat sintering pada batas tertentu agar definisi fitur meningkat. Sumber menyebut pendekatan pemrosesan paralel ini dapat menghasilkan laju pembangunan yang lebih tinggi daripada SLS berbasis laser. PBF digunakan pada sektor aerospace, medis, dan energi untuk komponen kompleks, termasuk paduan titanium Ti6Al4V, superalloy berbasis nikel, aluminium, stainless steel, dan cobalt-chrome.</p>
+<p>Kualitas PBF dipengaruhi pula oleh distribusi ukuran partikel, morfologi, flowability, dan packing density. Partikel sferis umumnya memiliki kemampuan alir dan pengemasan lebih baik. Lingkungan proses logam lazim menggunakan gas inert seperti argon atau nitrogen, sedangkan EBM menggunakan vakum. Preheating powder bed dapat mengurangi gradien termal dan tegangan sisa. Pascaproses dapat meliputi penghilangan serbuk, perlakuan panas, dan finishing permukaan.</p>
+<h3>F.3 Direct Energy Deposition (DED)</h3>
+<p>Direct energy deposition mengirimkan energi dan material secara bersamaan untuk membentuk struktur tiga dimensi. Material umumnya berupa serbuk atau kawat yang dimasukkan langsung ke melt pool yang dihasilkan sumber energi terfokus. Berbeda dari PBF yang memproses material yang telah disebarkan pada powder bed, DED membentuk melt pool pada substrat atau lapisan sebelumnya, kemudian feedstock dimasukkan dan terikat secara metalurgis. Karakteristik ini membuat DED sesuai untuk pembuatan komponen, penambahan fitur, perbaikan, refurbishment, dan hybrid manufacturing.</p>
+<p>Sumber energi DED dapat berupa laser, electron beam, atau busur listrik. Laser-based DED menggunakan laser fiber atau Nd:YAG dengan daya yang dicantumkan sekitar 500 W hingga 4 kW. Material dapat diberikan melalui powder-fed system dengan gas pembawa argon atau nitrogen, atau melalui wire-fed system. Nozzle serbuk dapat berbentuk coaxial, lateral, atau multi-jet. Konfigurasi coaxial mengelilingi berkas laser dan mendukung deposisi dari berbagai arah; konfigurasi lateral mengirim serbuk dari sisi tertentu; multi-jet menggunakan beberapa nozzle untuk mengatur distribusi serbuk dan potensi multi-material.</p>
+<p>Parameter laser-based DED mencakup laser power, travel speed, powder feed rate, laser spot size, dan shielding gas flow rate. Energi yang kurang menyebabkan peleburan tidak memadai dan lack-of-fusion. Energi berlebih dapat menyebabkan vaporisasi, spatter, dan distorsi termal. Hubungan antara travel speed dan powder feed rate memengaruhi dimensi penampang track yang terdeposit. Gas pelindung mengurangi oksidasi, tetapi alirannya perlu diatur agar tidak menimbulkan turbulensi yang mengganggu pengiriman serbuk.</p>
+<p>Electron beam DED menggunakan berkas elektron yang dibangkitkan melalui thermionic emission, dipercepat dengan tegangan sekitar 30–60 kV, dan difokuskan menggunakan lensa elektromagnetik. Proses berlangsung dalam vakum, sekitar 10⁻³ hingga 10⁻⁵ mbar menurut sumber. Wire feeding banyak digunakan karena tantangan pengelolaan serbuk di lingkungan vakum. Efisiensi konversi energi yang tinggi dan kemampuan manipulasi berkas memungkinkan laju deposisi tinggi, sehingga cocok untuk komponen struktural berukuran besar. Sinkronisasi wire feed rate, beam power, dan travel speed penting; penyimpangan dapat menyebabkan stubbing atau dripping.</p>
+<p>Arc-based DED memanfaatkan busur listrik melalui proses seperti GMAW/MIG, GTAW/TIG, dan PAW. Wire arc additive manufacturing (WAAM) merupakan pendekatan yang banyak digunakan. Pada GMAW, kawat elektroda konsumabel berfungsi sebagai feedstock sekaligus salah satu elektroda. Pada PAW, elektroda tungsten tidak habis dan kawat diberikan secara terpisah ke melt pool. Proses busur umumnya memiliki laju deposisi tinggi dan biaya peralatan lebih rendah, tetapi presisi dan resolusi lebih rendah dibandingkan laser atau electron beam.</p>
+<p>Sumber mencatat laju pendinginan arc-based DED sekitar 10²–10⁴ K/s, dengan melt pool dan heat-affected zone yang lebih besar. Ukuran fitur minimum tipikal yang disebutkan sekitar 2–5 mm, dibandingkan sekitar 0,5–1,0 mm pada pendekatan laser. Sistem WAAM komersial dapat melampaui 10 kg/jam untuk baja dan aluminium, dengan sistem khusus melebihi 25 kg/jam. Efisiensi pemanfaatan material wire-fed disebut umumnya lebih dari 95%. Angka tersebut merupakan rentang yang disajikan sumber dan bukan jaminan kinerja semua mesin.</p>
+<p>Aplikasi DED menonjol pada perbaikan komponen bernilai tinggi seperti turbine blades, compressor airfoils, shaft, komponen pembangkit listrik, peralatan pertambangan, dan infrastruktur minyak-gas. Alur perbaikan dapat mencakup machining untuk menghilangkan bagian rusak, deposisi material kompatibel untuk memulihkan geometri dengan allowance, kemudian finish machining. DED juga memungkinkan penambahan boss, flange, atau cooling channel pada komponen hasil forging/casting. Pengaturan komposisi feedstock dapat menghasilkan functionally graded materials dengan variasi komposisi dan sifat pada lokasi berbeda.</p>
+<h3>F.4 Material Extrusion</h3>
+<p>Material extrusion membentuk benda dengan mengeluarkan material secara selektif melalui nozzle atau orifice. Pada konfigurasi FDM/FFF, filamen termoplastik padat didorong oleh roda penggerak menuju liquefier yang dipanaskan. Temperatur liquefier yang dicantumkan sumber berada pada kisaran 180–300°C, bergantung material. Filamen melunak menjadi fluida kental dan terdorong melalui nozzle dengan diameter sekitar 0,1–0,8 mm. Nozzle bergerak pada bidang X–Y mengikuti toolpath, sedangkan platform bergerak bertahap pada sumbu Z untuk membangun lapisan berikutnya.</p>
+<p>Ikatan antarlapisan terbentuk ketika energi termal dari material baru yang dideposisikan menyebabkan sebagian permukaan lapisan sebelumnya melunak atau meleleh kembali. Difusi molekuler pada antarmuka membantu membangun ikatan. Karena itu, temperatur ekstrusi, layer height, print speed, dan cooling rate memengaruhi kekuatan ikatan. Sifat mekanik cenderung anisotropik; sumber mencatat kekuatan pada arah build dapat lebih rendah 30–50% dibandingkan arah dalam bidang.</p>
+<p>Material yang umum digunakan meliputi PLA, ABS, dan TPU. PLA berasal dari sumber terbarukan seperti pati jagung atau tebu dan relatif mudah dicetak dengan warping minimal, tetapi temperatur transisi gelas sekitar 60°C membatasi penggunaan fungsional pada temperatur lebih tinggi. ABS memiliki sifat mekanik dan ketahanan temperatur serta kimia yang baik, tetapi membutuhkan temperatur cetak lebih tinggi dan rentan warping sehingga ruang cetak berpemanas dapat diperlukan. TPU menghasilkan komponen fleksibel dengan ketahanan aus dan elastisitas yang baik. Material berkinerja tinggi mencakup PEI/ULTEM, PEEK, dan nylon. Komposit dengan serat karbon, serat kaca, partikel logam, atau aditif keramik memperluas karakteristik material.</p>
+<p>Parameter proses meliputi extrusion temperature, layer height, print speed, infill density dan pattern, build orientation, serta support structures. Temperatur terlalu rendah dapat menghasilkan ikatan antarlapisan buruk dan penyumbatan nozzle; temperatur terlalu tinggi dapat menyebabkan degradasi material dan ketidakakuratan dimensi. Layer height sumber berada pada kisaran 0,05–0,3 mm. Lapisan tipis memperbaiki resolusi dan permukaan, tetapi meningkatkan waktu produksi. Print speed yang terlalu tinggi dapat menimbulkan artefak getaran atau underextrusion ketika kapasitas pelelehan tidak mencukupi.</p>
+<p>Infill density dan pola memengaruhi berat, waktu pembuatan, dan sifat mekanik. Sumber menyebut rentang densitas 10–100% serta pola hexagonal, rectilinear, dan gyroid. Orientasi build perlu dipilih dengan mempertimbangkan arah beban karena sifat mekanik berbeda menurut arah. Support diperlukan untuk overhang, tetapi harus dilepas dan dapat memengaruhi permukaan. Konfigurasi sistem meliputi printer desktop Cartesian, konfigurasi delta, mesin industri dengan heated chamber dan beberapa extruder, serta sistem pellet-fed. Penguatan continuous fiber juga disebut sebagai perkembangan untuk meningkatkan sifat mekanik.</p>
+<p>Aplikasi material extrusion mencakup iterasi desain, prototipe fungsional, jig dan fixture, tooling khusus, model anatomi, surgical guides, dan orthotic devices. Keterbatasannya meliputi garis lapisan yang terlihat, kebutuhan finishing untuk permukaan estetis, anisotropi mekanik, dan akurasi dimensi yang umumnya lebih rendah dibandingkan PBF atau VPP, terutama untuk fitur kecil.</p>
+<h2>G. Ringkasan Perbandingan Empat Proses Utama</h2>
+<h2>H. Analisis Teknis dan Contoh Pengambilan Keputusan</h2>
+<p>Pertimbangkan komponen turbin bernilai tinggi yang mengalami keausan lokal. Jika tujuan utama adalah memulihkan material pada area tertentu tanpa mengganti seluruh komponen, DED menjadi kandidat yang relevan karena feedstock dapat diarahkan langsung ke wilayah yang membutuhkan penambahan material. Setelah deposisi, machining dapat digunakan untuk mengembalikan toleransi dan kualitas permukaan. Keputusan ini konsisten dengan aplikasi repair/refurbishment dan hybrid manufacturing yang dibahas dalam sumber.</p>
+<p>Sebaliknya, jika kebutuhan produk adalah komponen kecil dengan detail halus dan permukaan baik, VPP dapat dipertimbangkan ketika material resin sesuai dengan persyaratan fungsi. Untuk komponen polimer fungsional yang kompleks dan memerlukan pengaturan serbuk, PBF polimer dapat dipertimbangkan. Untuk prototipe, jig, atau fixture yang memerlukan biaya dan aksesibilitas mesin lebih rendah, material extrusion dapat menjadi pilihan. Pemilihan tersebut tetap harus diverifikasi terhadap sifat material, toleransi, beban, lingkungan operasi, volume, dan biaya total.</p>
+<p>Dari sudut pandang rekayasa industri, evaluasi teknologi AM dapat dilakukan melalui trade-off antara kualitas, biaya, waktu, material, dan fleksibilitas desain. Waktu produksi tidak hanya ditentukan oleh kecepatan deposisi, tetapi juga luas penampang, tinggi komponen, orientasi, jumlah support, persiapan serbuk/resin, dan pascaproses. Biaya total perlu memasukkan bahan baku, utilisasi mesin, tenaga kerja, energi, penghilangan support atau serbuk, perlakuan panas, finishing, inspeksi, dan tingkat kegagalan. Dengan demikian, klaim bahwa AM selalu lebih murah atau lebih cepat tidak dapat digeneralisasi.</p>
+<p>Parameter proses perlu dipahami sebagai variabel yang saling berinteraksi. Pada PBF, peningkatan laser power tidak dapat dianalisis terpisah dari scan speed, hatch spacing, dan layer thickness. Pada DED, peningkatan feed rate tanpa penyesuaian energi dan travel speed dapat mengubah geometri bead atau menyebabkan ketidakstabilan. Pada material extrusion, temperatur dan kecepatan harus seimbang agar material mengalir dan ikatan antarlapisan terbentuk. Pada VPP, energi paparan perlu cukup untuk curing tetapi tidak berlebihan hingga overcuring. Prinsip optimasi adalah mencari jendela proses yang menghasilkan kualitas dan produktivitas sesuai spesifikasi, bukan memaksimalkan satu parameter secara terpisah.</p>
+<h2>I. Pertanyaan Diskusi dan Evaluasi</h2>
+<p>Jelaskan tiga elemen utama yang terkandung dalam definisi additive manufacturing berdasarkan ASTM F2792-12a yang dikutip dalam bab.</p>
+<p>Bandingkan PBF dan DED berdasarkan posisi feedstock, mekanisme pembentukan melt pool, dan aplikasi industrinya.</p>
+<p>Mengapa exposure energy yang terlalu rendah maupun terlalu tinggi dapat menurunkan kualitas komponen VPP?</p>
+<p>Jelaskan perbedaan mekanisme SLA, DLP, dan CLIP serta implikasinya terhadap waktu proses.</p>
+<p>Pada metal PBF, apa konsekuensi energi yang tidak memadai dan energi yang berlebihan menurut pembahasan sumber?</p>
+<p>Bandingkan laser-based, electron beam, dan arc-based DED dari sumber energi, lingkungan proses, laju deposisi, dan presisi.</p>
+<p>Mengapa orientasi build penting pada material extrusion? Kaitkan jawaban dengan anisotropi sifat mekanik.</p>
+<p>Suatu produk memiliki geometri internal kompleks dan dua bidang dudukan dengan toleransi ketat. Jelaskan alasan pemilihan proses hybrid yang mungkin.</p>
+<p>Susun matriks keputusan sederhana untuk memilih VPP, PBF, DED, atau material extrusion bagi satu produk industri yang Anda tentukan.</p>
+<h2>J. Kesimpulan Pertemuan</h2>
+<p>Additive manufacturing membangun komponen dari data model digital melalui penambahan dan pengikatan material secara bertahap. ASTM mengelompokkan teknologi AM ke dalam tujuh kategori berdasarkan mekanisme proses. Empat kelompok yang dibahas rinci dalam sumber—VPP, PBF, DED, dan material extrusion—memiliki mekanisme, material, parameter, karakteristik kualitas, serta aplikasi yang berbeda. Tidak ada satu teknologi yang unggul untuk seluruh kebutuhan. Pemilihan harus mempertimbangkan geometri, material, toleransi, permukaan, volume produksi, biaya tooling, kebutuhan pascaproses, dan keberlanjutan.</p>
+<p>Pesan teknis utama: keberhasilan AM merupakan hasil kesesuaian antara desain digital, karakteristik feedstock, mekanisme energi atau pengikatan, parameter proses, orientasi pembangunan, dan strategi pascaproses. Evaluasi harus dilakukan pada tingkat sistem produksi dan persyaratan fungsi komponen, bukan hanya berdasarkan kemampuan mesin mencetak bentuk.</p>
+<h2>Daftar Rujukan</h2>
+<p>Zhao, X., Asad, W., Majumder, S., &amp; Zhu, C. (2025). Principles of Advanced Manufacturing for Engineers. Clemson University, Manufacturing SCALE imprint. Chapter 4: Additive Manufacturing Processes, pp. 124–165. Sumber utama bahan ajar ini.</p>
+<p>ASTM International. (2012). Standard Terminology for Additive Manufacturing Technologies (ASTM F2792-12a). Dikutip sebagaimana tercantum dalam Chapter 4 sumber utama.</p>
+<p>Catatan sumber: uraian tujuh klasifikasi dan isi teknis dalam bahan ajar ini mengikuti cakupan Chapter 4 yang diunggah. Untuk Binder Jetting, Material Jetting, dan Sheet Lamination, sumber hanya memberi ringkasan klasifikasi/tabel, sehingga bahan ajar tidak menambahkan rincian proses yang tidak didukung oleh dokumen.</p>
+<div class='table-scroll'><table><tr><th>Kategori</th><th>Prinsip kerja</th><th>Material/sumber energi</th><th>Contoh teknologi</th></tr><tr><td>Powder Bed Fusion (PBF)</td><td>Energi termal secara selektif melebur atau menyinter area tertentu pada lapisan serbuk.</td><td>Serbuk polimer, logam, atau keramik; laser, electron beam, atau energi termal.</td><td>SLS, SLM, DMLS, EBM, MJF.</td></tr><tr><td>Directed Energy Deposition (DED)</td><td>Material diberikan ke area kerja bersamaan dengan energi terfokus yang membentuk melt pool.</td><td>Serbuk atau kawat logam; laser, electron beam, atau busur listrik.</td><td>LENS, DMD, LMD, WAAM.</td></tr><tr><td>Material Extrusion</td><td>Material dikeluarkan secara selektif melalui nozzle atau orifice.</td><td>Termoplastik dan komposit; energi panas pada liquefier/nozzle.</td><td>FDM, FFF.</td></tr><tr><td>Vat Photopolymerization (VPP)</td><td>Resin cair dikuring secara selektif oleh cahaya melalui reaksi fotopolimerisasi.</td><td>Resin fotosensitif; UV atau cahaya dengan panjang gelombang sesuai resin.</td><td>SLA, DLP, CLIP.</td></tr><tr><td>Binder Jetting</td><td>Cairan pengikat dideposisikan secara selektif pada material serbuk.</td><td>Serbuk polimer, keramik, atau logam dan binder.</td><td>Binder jetting.</td></tr><tr><td>Material Jetting</td><td>Tetesan material bangun ditempatkan secara selektif pada permukaan.</td><td>Fotopolimer, logam, atau keramik sesuai sistem.</td><td>Drop-on-demand, PolyJet, nanoparticle jetting.</td></tr><tr><td>Sheet Lamination</td><td>Lembaran material direkatkan menjadi susunan berlapis dan dibentuk sesuai kontur.</td><td>Lembaran plastik, logam, atau foil keramik; proses pengikatan dan pemotongan.</td><td>Laminated object manufacturing (LOM).</td></tr></table></div>
+<div class='table-scroll'><table><tr><th>Periode</th><th>Tonggak teknologi</th><th>Dampak manufaktur</th></tr><tr><td>Akhir abad ke-19</td><td>Akar konseptual AM mulai ditelusuri.</td><td>Gagasan pembentukan objek melalui penambahan material.</td></tr><tr><td>1984–1986</td><td>Paten SLA oleh Charles Hull; pendirian 3D Systems.</td><td>Awal komersialisasi AM modern.</td></tr><tr><td>1988</td><td>FDM oleh Scott Crump; perkembangan SLS oleh Deckard dan Beaman.</td><td>Diversifikasi mekanisme AM.</td></tr><tr><td>1990-an</td><td>Ekspansi teknologi dan rapid prototyping.</td><td>Penggunaan dominan untuk prototipe industri.</td></tr><tr><td>Awal 2000-an</td><td>Peningkatan reliabilitas, material, dan kompetisi setelah paten berakhir.</td><td>Kesiapan teknologi meningkat.</td></tr><tr><td>Sekitar 2009</td><td>RepRap dan printer desktop open-source.</td><td>Akses AM meluas ke pendidikan dan pengguna kecil.</td></tr><tr><td>Dekade terakhir hingga kini</td><td>Material dan sistem khusus, pemantauan proses, multi-material, dan komponen fungsional.</td><td>AM bergerak menuju aplikasi produksi dan komponen kritis.</td></tr></table></div>
+<div class='table-scroll'><table><tr><th>Kriteria</th><th>Additive</th><th>Subtractive</th><th>Formative</th><th>Hybrid</th></tr><tr><td>Prinsip</td><td>Menambah material berlapis.</td><td>Menghilangkan material dari benda kerja.</td><td>Membentuk melalui cetakan/tekanan.</td><td>Menggabungkan deposisi dan pemesinan.</td></tr><tr><td>Geometri kompleks</td><td>Sangat mendukung fitur internal dan lattice.</td><td>Dibatasi akses pahat dan fixturing.</td><td>Dibatasi rancangan cetakan/dies.</td><td>Kompleksitas AM dengan finishing presisi.</td></tr><tr><td>Akurasi/permukaan</td><td>Bergantung proses; sering perlu finishing.</td><td>Umumnya tinggi.</td><td>Bergantung cetakan dan proses.</td><td>Finishing kritis dapat dimesin.</td></tr><tr><td>Volume produksi</td><td>Menarik untuk volume rendah-menengah/kustomisasi.</td><td>Bergantung waktu pemesinan dan setup.</td><td>Ekonomis setelah tooling untuk volume besar.</td><td>Sesuai komponen bernilai tinggi dan kompleks.</td></tr><tr><td>Biaya awal</td><td>Tidak selalu memerlukan tooling khusus.</td><td>Tooling/fixturing dapat diperlukan.</td><td>Investasi cetakan/dies dapat tinggi.</td><td>Investasi sistem dan integrasi relatif kompleks.</td></tr><tr><td>Pertimbangan utama</td><td>Orientasi, support, anisotropi, pascaproses.</td><td>Material terbuang, akses pahat, setup.</td><td>Biaya tooling dan batas desain.</td><td>Urutan proses, datum, toleransi, dan perpindahan setup.</td></tr></table></div>
+<div class='table-scroll'><table><tr><th>Aspek</th><th>VPP</th><th>PBF</th><th>DED</th><th>Material Extrusion</th></tr><tr><td>Bahan baku</td><td>Resin cair fotosensitif.</td><td>Serbuk polimer/logam/keramik.</td><td>Serbuk atau kawat, terutama logam.</td><td>Filamen/pellet termoplastik atau komposit.</td></tr><tr><td>Mekanisme</td><td>Fotokimia dan cross-linking.</td><td>Sintering atau peleburan selektif serbuk.</td><td>Feedstock masuk ke melt pool secara simultan dengan energi.</td><td>Material dipanaskan dan diekstrusi melalui nozzle.</td></tr><tr><td>Parameter utama</td><td>Exposure energy, layer thickness, orientation, support.</td><td>Laser power, scan speed, hatch/scan spacing, layer thickness, bed temperature.</td><td>Power, travel speed, feed rate, spot size, shielding gas.</td><td>Temperatur, layer height, print speed, infill, orientation, cooling.</td></tr><tr><td>Kekuatan utama</td><td>Resolusi dan permukaan halus.</td><td>Geometri kompleks dan komponen logam/polimer fungsional.</td><td>Repair, penambahan fitur, dan komponen besar.</td><td>Aksesibilitas, biaya relatif rendah, fleksibilitas material.</td></tr><tr><td>Keterbatasan</td><td>Overcuring, pascaproses, biaya resin.</td><td>Tegangan sisa, serbuk, parameter kompleks, finishing.</td><td>Akurasi/permukaan dan distorsi termal.</td><td>Anisotropi, layer lines, akurasi fitur kecil.</td></tr><tr><td>Aplikasi contoh</td><td>Dental, surgical guide, mikrofluida, pola casting.</td><td>Aerospace, medis, energi.</td><td>Repair turbin, shaft, komponen besar.</td><td>Prototipe, jig, fixture, model anatomi.</td></tr></table></div>`;
+const meetingMaterials = [{"meeting": "Mg 1", "title": "Karakteristik dan Sifat Material", "narrative": "Pembelajaran dimulai dari hubungan komposisi, struktur atom, ikatan antaratom, mikrostruktur, dan sifat teknik. Mahasiswa membedakan sifat mekanik (kekuatan, kekerasan, keuletan, ketangguhan), sifat fisik (densitas dan konduktivitas), sifat termal (kapasitas panas dan temperatur lebur), serta sifat kimia (ketahanan korosi dan oksidasi). Pemilihan material tidak dapat hanya didasarkan pada satu nilai kekuatan; keputusan harus mempertimbangkan fungsi komponen, kondisi pembebanan, lingkungan operasi, kemampuan proses, ketersediaan, biaya, dan keberlanjutan. Hubungan struktur–proses–sifat–kinerja menjadi kerangka analisis utama. Perubahan proses manufaktur dapat mengubah ukuran butir, fasa, porositas, orientasi serat, dan tegangan sisa sehingga sifat akhir produk dapat berbeda dari sifat material awal.", "case": "Kasus: pilih material untuk poros pompa, rumah komponen, dan bracket. Bandingkan baja, aluminium, polimer teknik, dan komposit berdasarkan beban, temperatur, korosi, massa, kemudahan proses, serta biaya siklus hidup.", "outputs": "Tabel keputusan material; matriks fungsi–sifat–proses; alasan pemilihan material."}, {"meeting": "Mg 2", "title": "Solidifikasi pada Pengecoran Logam", "narrative": "Solidifikasi merupakan transformasi logam cair menjadi padat melalui nukleasi dan pertumbuhan kristal. Nukleasi dapat berlangsung secara homogen atau heterogen, sedangkan pertumbuhan kristal dipengaruhi undercooling, gradien temperatur, komposisi, dan laju ekstraksi panas. Struktur dendritik terbentuk ketika antarmuka padat–cair tidak stabil; jarak lengan dendrit dan ukuran butir memengaruhi sifat mekanik serta kecenderungan segregasi. Penyusutan volumetrik selama pembekuan harus dikompensasi melalui sistem saluran dan riser. Pembekuan terarah dirancang agar bagian yang membeku terakhir berada dekat riser sehingga logam cair dapat memasok daerah penyusutan. Ketebalan lokal, modulus coran, temperatur tuang, temperatur cetakan, dan desain gating berpengaruh pada risiko porositas, misrun, cold shut, dan shrinkage cavity.", "case": "Kasus: evaluasi rumah pompa dengan variasi ketebalan. Identifikasi lokasi hot spot, arah pembekuan, posisi riser, dan kemungkinan cacat akibat feeding yang tidak memadai.", "outputs": "Sketsa urutan solidifikasi; peta hot spot; tabel cacat–mekanisme–pencegahan."}, {"meeting": "Mg 3", "title": "Perpindahan Panas pada Pengecoran", "narrative": "Perpindahan panas selama pengecoran berlangsung melalui konduksi pada logam dan cetakan, konveksi pada antarmuka, serta radiasi dari permukaan panas. Koefisien perpindahan panas antarmuka dipengaruhi kondisi kontak, lapisan oksida, pelapis cetakan, tekanan metalostatik, dan perubahan celah akibat penyusutan. Laju pendinginan memengaruhi waktu pembekuan, ukuran mikrostruktur, dan gradien temperatur. Aturan Chvorinov menyatakan waktu pembekuan sebanding dengan pangkat dua rasio volume terhadap luas permukaan untuk kondisi cetakan tertentu: t_s = B(V/A)^n, dengan B sebagai konstanta cetakan dan n sering diasumsikan mendekati 2 pada pendekatan dasar. Bagian dengan modulus V/A lebih besar cenderung membeku lebih lambat. Prinsip ini membantu merancang riser dan mengendalikan urutan pembekuan, tetapi analisis aktual memerlukan validasi geometri dan kondisi batas termal.", "case": "Kasus: hitung perbandingan waktu pembekuan dua bagian coran dengan modulus berbeda. Evaluasi pengaruh temperatur cetakan dan luas permukaan terhadap siklus produksi.", "outputs": "Perhitungan Chvorinov; diagram konduksi–konveksi–radiasi; analisis sensitivitas."}, {"meeting": "Mg 4", "title": "Mekanika Pemotongan Material", "narrative": "Pemesinan menghilangkan material melalui deformasi geser pada zona primer, gesekan pada zona sekunder antara geram dan bidang rake, serta interaksi pada zona tersier di sekitar ujung pahat dan permukaan hasil. Sudut geser, geometri pahat, kecepatan potong, feed, kedalaman potong, sifat material benda kerja, dan pelumasan menentukan gaya, temperatur, bentuk geram, serta kualitas permukaan. Mekanisme keausan meliputi flank wear, crater wear, chipping, built-up edge, difusi, oksidasi, dan abrasi. Pemilihan material pahat perlu mempertimbangkan kekerasan panas, ketangguhan, stabilitas kimia, dan kompatibilitas dengan material benda kerja. Pengendalian geram dan temperatur penting untuk keselamatan, umur pahat, serta konsistensi dimensi.", "case": "Kasus: analisis pembubutan baja dengan keausan flank yang meningkat. Hubungkan parameter pemotongan, bentuk geram, gaya potong, temperatur, dan umur pahat.", "outputs": "Diagram zona pemotongan; tabel mekanisme keausan; fishbone penyebab kualitas buruk."}, {"meeting": "Mg 5", "title": "Parameter Pemesinan dan Produktivitas", "narrative": "Parameter utama pembubutan meliputi kecepatan potong (Vc), putaran spindle (n), feed (f), dan kedalaman potong (ap). Hubungan putaran spindle adalah n = 1000Vc/(πD) untuk Vc dalam m/min dan D dalam mm. Pendekatan laju penghilangan material pada pembubutan adalah MRR ≈ 1000Vc·f·ap bila satuan diselaraskan menjadi mm³/min. Peningkatan Vc dan feed dapat menaikkan produktivitas, tetapi juga meningkatkan temperatur, gaya, keausan, getaran, dan risiko penurunan kualitas. Optimasi tidak berarti memaksimalkan satu parameter, melainkan mencari kombinasi yang memenuhi batas mesin, kekuatan pahat, toleransi, kekasaran, biaya perkakas, dan target waktu siklus. Perbandingan alternatif harus menggunakan satuan konsisten dan asumsi pemotongan yang dinyatakan.", "case": "Kasus: hitung n dan MRR untuk dua set parameter. Bandingkan produktivitas dengan risiko umur pahat dan kualitas permukaan.", "outputs": "Lembar hitung Vc–n–f–ap–MRR; grafik sensitivitas parameter; tabel trade-off."}, {"meeting": "Mg 6", "title": "Kualitas Produk dan Kinerja Proses Pemesinan", "narrative": "Kualitas hasil pemesinan ditentukan oleh interaksi mesin, pahat, benda kerja, fixture, operator, coolant, dan strategi lintasan. Penyimpangan dimensi dapat berasal dari runout, defleksi pahat, ekspansi termal, kesalahan penjepitan, backlash, dan keausan. Kekasaran permukaan dipengaruhi feed, radius ujung pahat, getaran, built-up edge, dan kondisi pemotongan. Indikator evaluasi mencakup Ra, toleransi dimensi, roundness, burr, cycle time, scrap rate, dan stabilitas proses. Diagnosis harus menghubungkan gejala dengan mekanisme penyebab dan rencana verifikasi, bukan langsung mengganti parameter tanpa bukti. Penggunaan control chart dan capability indices dapat dipertimbangkan ketika data proses memadai dan proses berada dalam kondisi stabil.", "case": "Kasus: komponen oversize dan Ra melebihi spesifikasi. Susun hipotesis penyebab, metode pengukuran, tindakan korektif, dan verifikasi hasil.", "outputs": "Tabel CTQ; diagram sebab-akibat; rencana inspeksi dan tindakan korektif."}, {"meeting": "Mg 7", "title": "Prinsip Pengelasan dan Metalurgi Sambungan", "narrative": "Pengelasan menyatukan material melalui panas, tekanan, atau kombinasi keduanya. Sambungan las terdiri atas weld metal, fusion boundary, heat-affected zone (HAZ), dan base metal. Siklus termal menyebabkan perubahan mikrostruktur, pelarutan/pengendapan fasa, pertumbuhan butir, dan tegangan sisa. Heat input secara sederhana dapat diperkirakan dari H = ηVI/v, dengan η efisiensi proses, V tegangan, I arus, dan v kecepatan pengelasan dalam satuan konsisten. Heat input yang terlalu tinggi dapat memperlebar HAZ dan meningkatkan distorsi; terlalu rendah dapat menimbulkan lack of fusion atau penetrasi tidak memadai. Shielding gas, elektroda/filler, desain kampuh, kebersihan permukaan, posisi pengelasan, dan restraint memengaruhi kualitas sambungan.", "case": "Kasus: pilih proses pengelasan dan parameter awal untuk sambungan pelat. Identifikasi porosity, lack of fusion, undercut, cracking, dan distortion.", "outputs": "Skema zona las; tabel cacat–penyebab–pencegahan; perhitungan heat input."}, {"meeting": "Mg 8", "title": "Evaluasi Tengah Semester: Integrasi Mg 1–7", "narrative": "Evaluasi menguji kemampuan mengintegrasikan karakteristik material, solidifikasi, perpindahan panas, pemotongan, parameter pemesinan, kualitas produk, dan pengelasan. Mahasiswa perlu menjelaskan rantai sebab-akibat: kebutuhan fungsi menentukan material; material dan geometri membatasi proses; parameter proses memengaruhi mekanisme pembentukan; mekanisme menghasilkan karakteristik dan potensi cacat; inspeksi memastikan kesesuaian terhadap spesifikasi. Jawaban yang baik menyatakan asumsi, menggunakan satuan konsisten, menunjukkan langkah perhitungan, membandingkan alternatif, serta memberikan rekomendasi berbasis indikator kualitas dan produktivitas.", "case": "Kasus integratif: rancang rute proses untuk komponen logam yang memerlukan pengecoran, pemesinan, dan sambungan las. Tentukan titik inspeksi kritis.", "outputs": "Peta proses; matriks pemilihan proses; analisis risiko dan justifikasi teknis."}, {"meeting": "Mg 9", "title": "Bulk Forming dan Sheet Metal Forming", "narrative": "Bulk forming menghasilkan perubahan bentuk plastis besar pada benda kerja dengan rasio luas permukaan terhadap volume relatif rendah, misalnya forging, rolling, extrusion, dan drawing. Sheet metal forming memproses lembaran dengan perubahan bentuk seperti bending, deep drawing, stretching, dan blanking. Mekanisme deformasi ditentukan tegangan alir, kondisi gesekan, temperatur, laju regangan, geometri dies, dan kondisi tegangan. Proses bulk umumnya memerlukan gaya besar dan tooling masif, sedangkan sheet forming sangat dipengaruhi ketebalan, anisotropi, blank-holder force, clearance, dan springback. Pemilihan proses didasarkan pada bentuk, volume produksi, sifat material, toleransi, kebutuhan permukaan, biaya tooling, dan utilisasi material.", "case": "Kasus: bandingkan forging untuk komponen padat dengan deep drawing untuk komponen berdinding tipis. Jelaskan tooling, gaya, dan risiko cacat.", "outputs": "Tabel perbandingan bulk–sheet; skema forging/rolling/deep drawing; matriks seleksi."}, {"meeting": "Mg 10", "title": "Deformasi Plastis dan Kriteria Kegagalan Luluh", "narrative": "Deformasi elastis bersifat dapat pulih, sedangkan deformasi plastis menghasilkan perubahan permanen ketika tegangan melampaui kondisi luluh. Respons material dipengaruhi kurva tegangan–regangan, strain hardening, laju regangan, temperatur, dan keadaan tegangan. Pada pembebanan multiaxial, tegangan ekuivalen digunakan untuk membandingkan keadaan tegangan kompleks dengan data luluh hasil uji tarik. Kriteria Tresca menggunakan tegangan geser maksimum, sedangkan von Mises berbasis energi distorsi. Untuk tegangan utama σ1, σ2, σ3, Tresca memeriksa maksimum selisih tegangan utama; von Mises menghitung tegangan ekuivalen dari kombinasi selisih tegangan utama. Keduanya terutama digunakan untuk material ulet isotropik, dengan perbedaan prediksi yang perlu dipahami ketika merancang proses pembentukan.", "case": "Kasus: hitung tegangan ekuivalen Tresca dan von Mises dari kondisi tegangan yang diberikan, lalu bandingkan dengan tegangan luluh material.", "outputs": "Persamaan Tresca/von Mises; tabel keadaan tegangan; grafik kurva tegangan–regangan."}, {"meeting": "Mg 11", "title": "Sheet Forming: Geometri, Cacat, dan Efisiensi", "narrative": "Bending dipengaruhi radius punch/die, ketebalan, sudut, bend allowance, dan springback. Deep drawing dipengaruhi drawing ratio, blank-holder force, clearance, pelumasan, anisotropi, dan geometri punch/die. Blank-holder force yang terlalu rendah dapat menyebabkan wrinkling, sedangkan gaya terlalu tinggi meningkatkan gesekan dan risiko tearing. Penipisan lokal, earing, galling, dan springback merupakan isu kualitas penting. Efisiensi proses perlu dihitung melalui utilisasi material, waktu siklus, scrap, energi, rework, dan stabilitas produksi. Perbaikan dapat dilakukan melalui optimasi nesting, desain blank, pemilihan material, pengendalian pelumasan, serta penyesuaian tooling. Analisis harus mempertimbangkan kompromi antara kualitas bentuk, produktivitas, umur dies, dan biaya total.", "case": "Kasus: evaluasi bracket sheet metal. Identifikasi penyebab tearing/wrinkling dan usulkan perubahan geometri, clearance, blank-holder force, atau urutan proses.", "outputs": "Tabel cacat sheet forming; perhitungan utilisasi material; matriks efisiensi."}, {"meeting": "Mg 12", "title": "Additive Manufacturing: Dasar, Klasifikasi, dan Pemilihan Proses", "narrative": "Additive manufacturing (AM) membentuk objek dari data model digital dengan menambahkan material secara bertahap, umumnya lapis demi lapis. Berbeda dari proses subtractive yang menghilangkan material dari benda awal, AM menawarkan kebebasan geometri, saluran internal, struktur kisi, konsolidasi komponen, dan kustomisasi. Alur kerja mencakup desain CAD, ekspor model, orientasi, pembuatan support bila diperlukan, slicing, persiapan material dan mesin, build, pelepasan komponen, cleaning, post-processing, serta inspeksi. Klasifikasi ASTM pada sumber mencakup tujuh kelompok: powder bed fusion, directed energy deposition, material extrusion, vat photopolymerization, binder jetting, material jetting, dan sheet lamination. Tabel sumber membandingkan teknologi, sumber energi, material, kelebihan, dan keterbatasan. Pemilihan AM harus memperhatikan geometri, material, akurasi, sifat mekanik, volume produksi, waktu build, kebutuhan support, finishing, keselamatan serbuk/resin, serta total cost. Tiga kelompok yang tidak dibahas mendalam dalam bab ini tetap harus dipahami pada tingkat definisi dan perbandingan klasifikasi.", "case": "Kasus: pilih kategori AM untuk komponen ringan dengan saluran internal dan volume produksi rendah. Bandingkan dengan machining dan proses hybrid.", "outputs": "Tabel tujuh kategori ASTM; diagram alur digital-to-part; matriks seleksi proses."}, {"meeting": "Mg 13", "title": "Vat Photopolymerization, Powder Bed Fusion, dan Material Extrusion", "narrative": "Vat photopolymerization (VPP) menggunakan cahaya untuk memicu polimerisasi selektif pada resin cair. Stereolithography (SLA), digital light processing (DLP), dan continuous liquid interface production (CLIP) merupakan teknologi yang dibahas dalam sumber. Detail dan akurasi dipengaruhi energi paparan, intensitas, ketebalan lapisan, orientasi, support, sifat resin, washing, dan post-curing. Powder bed fusion (PBF) menggunakan energi termal untuk menyatukan area tertentu pada lapisan serbuk. Sumber menjelaskan sintering padat, sintering fase cair, dan peleburan penuh, serta teknologi logam seperti laser/electron beam dan polimer seperti SLS/MJF. Kualitas PBF dipengaruhi karakteristik serbuk, distribusi ukuran partikel, aliran serbuk, energi, scan strategy, atmosfer, dan parameter lapisan. Material extrusion mendepositkan material melalui nozzle/orifice; FDM/FFF merupakan contoh yang dibahas. Temperatur nozzle dan bed, kecepatan, layer height, raster, infill, pendinginan, serta adhesi antarlapisan menentukan akurasi dan kekuatan. Sumber membahas material termoplastik seperti PLA, ABS, TPU, PEI, PEEK, dan nylon, beserta aplikasi dan keterbatasan.", "case": "Kasus: tentukan teknologi untuk prototipe resin presisi, komponen polimer fungsional, dan komponen logam bergeometri kompleks. Jelaskan trade-off material, parameter, finishing, dan kualitas.", "outputs": "Tabel perbandingan VPP–PBF–MEX; parameter proses; diagram mekanisme tiap proses."}, {"meeting": "Mg 14", "title": "Direct Energy Deposition dan Laser-Based Manufacturing", "narrative": "Direct energy deposition (DED) memasok material ke area kerja sambil memusatkan energi termal untuk melelehkan material saat dideposisikan. Sumber menjelaskan DED berbasis laser, electron beam, dan busur listrik; material dapat diberikan dalam bentuk serbuk atau kawat. DED sesuai untuk penambahan material, perbaikan komponen aus, pelapisan, fitur besar, dan material bergradasi. Parameter utama meliputi daya/sumber energi, kecepatan deposisi, laju umpan serbuk atau kawat, jarak nozzle, gas pelindung, overlap lintasan, dan kondisi substrat. Interaksi parameter menentukan ukuran melt pool, dilusi, geometri bead, porositas, retak, tegangan sisa, dan mikrostruktur. Dalam sumber, laser juga menjadi sumber energi pada PBF dan laser-based DED. Laser cutting, laser welding konvensional, dan surface modification merupakan perluasan materi di luar pembahasan rinci Chapter 4 dan harus diberi referensi tambahan ketika diajarkan sebagai topik inti.", "case": "Kasus: pilih DED untuk memperbaiki permukaan komponen aus. Tentukan bentuk feedstock, sumber energi, parameter kritis, risiko metalurgi, dan kebutuhan machining akhir.", "outputs": "Skema DED serbuk/kawat; tabel laser/e-beam/arc; peta parameter–melt pool–cacat."}, {"meeting": "Mg 15", "title": "Evaluasi Teknologi AM dan Laser-Based Manufacturing", "narrative": "Evaluasi akhir mengintegrasikan pemilihan proses, kualitas, produktivitas, efisiensi material, biaya, dan risiko. Mahasiswa membandingkan AM dengan subtractive, formative, dan hybrid manufacturing menggunakan kebutuhan komponen sebagai dasar. Indikator meliputi akurasi dimensi, kekasaran, porositas, sifat mekanik, waktu build, utilisasi material, post-processing, energi, keselamatan, investasi, pemeliharaan, dan kemampuan inspeksi. Untuk laser-based process, evaluasi dapat mencakup power, speed, spot size, fokus, absorptivitas, gas bantu, kerf, HAZ, distorsi, serta biaya per komponen. Perbandingan harus transparan: bobot kriteria, skala penilaian, sumber data, dan asumsi biaya perlu dicantumkan. Sumber Clemson mendukung evaluasi kategori AM, VPP, PBF, DED, dan material extrusion; evaluasi khusus laser cutting/welding/surface modification membutuhkan sumber pelengkap yang dinyatakan secara terpisah.", "case": "Kasus: susun matriks keputusan untuk memilih machining, PBF, DED, atau laser process bagi komponen industri. Beri bobot, skor, analisis sensitivitas, dan rekomendasi.", "outputs": "Matriks keputusan berbobot; tabel KPI kualitas–biaya–produktivitas; refleksi keterbatasan sumber."}];
+const params=[
+[['Temperatur lebur °C',660,500,1500],['Konduktivitas W/mK',180,5,400],['Kekuatan MPa',250,50,1000]],
+[['Temperatur tuang °C',720,600,900],['Temperatur cetakan °C',200,50,400],['Waktu solidifikasi s',35,5,120]],
+[['Koef. perpindahan panas',500,100,1200],['Temperatur tuang °C',720,600,900],['Modulus coran cm',2.5,.5,8]],
+[['Vc m/min',180,40,350],['Feed mm/rev',.2,.05,.5],['Depth mm',2,.2,5]],
+[['Vc m/min',180,40,350],['Feed mm/rev',.2,.05,.5],['Depth mm',2,.2,5]],
+[['Feed mm/rev',.2,.05,.5],['Vc m/min',180,40,350],['Keausan pahat mm',.15,0,.6]],
+[['Arus las A',160,60,280],['Tegangan V',22,12,35],['Kecepatan las mm/s',5,1,15]],
+[['Kompleksitas %',60,0,100],['Indeks risiko',40,0,100],['Efisiensi %',75,30,100]],
+[['Reduksi %',30,5,70],['Tegangan alir MPa',250,50,700],['Gaya proses kN',120,10,500]],
+[['σx MPa',250,0,600],['σy MPa',100,-200,400],['τxy MPa',80,0,300]],
+[['Tebal sheet mm',1.5,.5,4],['Radius punch mm',3,.5,10],['Blank holder kN',18,1,50]],
+[['Layer height mm',.1,.02,.3],['Scan speed mm/s',800,100,1500],['Laser power W',200,20,400]],
+[['Exposure s',4,1,12],['Intensitas %',70,10,100],['Layer height mm',.05,.02,.15]],
+[['Laser power W',1500,200,4000],['Speed mm/s',20,2,100],['Fokus mm',0,-3,3]],
+[['Laser power W',1500,200,4000],['Speed mm/s',20,2,100],['HAZ index',35,0,100]]
+];
+let idx=0,scene,camera,renderer,objects=[],running=false,phase=0;
+function init(){if(!window.THREE){document.getElementById('scene').insertAdjacentHTML('afterend','<p class="small">Three.js tidak termuat. Periksa koneksi internet.</p>');return}let c=document.getElementById('scene');renderer=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});renderer.setSize(c.clientWidth,c.clientHeight,false);renderer.setPixelRatio(Math.min(devicePixelRatio,2));scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(40,c.clientWidth/c.clientHeight,.1,100);camera.position.set(5,4,7);camera.lookAt(0,0,0);scene.add(new THREE.AmbientLight(0xffffff,.7));let light=new THREE.DirectionalLight(0xffffff,1.1);light.position.set(4,7,5);scene.add(light);scene.add(new THREE.GridHelper(10,20,0x8caabd,0xc4d4df));buildModel();animate();window.addEventListener('resize',resize);
+ let drag=false,lastX=0,lastY=0,theta=Math.atan2(camera.position.x,camera.position.z),phi=Math.acos(camera.position.y/camera.position.length()),radius=camera.position.length();
+ c.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointerup',()=>drag=false);c.addEventListener('pointercancel',()=>drag=false);
+ c.addEventListener('pointermove',e=>{if(!drag)return;theta-=(e.clientX-lastX)*.008;phi=Math.max(.25,Math.min(1.45,phi+(e.clientY-lastY)*.008));lastX=e.clientX;lastY=e.clientY;camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,0,0)});
+ c.addEventListener('wheel',e=>{radius=Math.max(4,Math.min(13,radius+e.deltaY*.008));camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,0,0)},{passive:true});
+}
+function material(color){return new THREE.MeshStandardMaterial({color,metalness:.35,roughness:.48})}
+function box(w,h,d,color,x,y,z){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material(color));o.position.set(x,y,z);scene.add(o);objects.push(o);return o}
+function cyl(r1,r2,h,color,x,y,z){let o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,32),material(color));o.position.set(x,y,z);scene.add(o);objects.push(o);return o}
+let movers=[];
+function movingBox(w,h,d,color,x,y,z,kind){let o=box(w,h,d,color,x,y,z);movers.push({o,kind,x,y,z});return o}
+function movingCyl(r1,r2,h,color,x,y,z,kind){let o=cyl(r1,r2,h,color,x,y,z);movers.push({o,kind,x,y,z});return o}
+function buildModel(){
+ if(!scene)return;
+ objects.forEach(o=>scene.remove(o));objects=[];movers=[];let i=idx;
+ box(4,.18,3,0x617f94,0,-1,0);
+ if(i<=2){
+   // Casting: flask halves, cavity, sprue, pouring stream and molten pool
+   box(3,.78,2,0x9aa8b3,0,-.45,0);box(1.15,.48,.72,0xf59e0b,0,-.03,0);
+   cyl(.18,.18,.72,0x596d7d,-.62,.48,0);movingCyl(.055,.055,.42,0xffa21a,-.62,.88,0,'pour');
+   movingCyl(.12,.12,.18,0xffc247,0,.25,0,'pulse');
+   movingBox(.14,.14,.14,0xffdc78,.1,.2,.1,'spark');
+ } else if(i<=5){
+   // Turning: rotating workpiece and translating cutting tool
+   let stock=cyl(.52,.52,2.45,0x9daab4,0,.06,0);movers.push({o:stock,kind:'spin'});
+   movingBox(.36,.32,.7,0xe2a43b,.92,.38,0,'toolx');box(.7,.14,.35,0x34495e,1.12,.62,0);
+   movingBox(.08,.08,.08,0xffb52e,.58,.28,.1,'chip');
+ } else if(i===6){
+   // Welding: torch travel and pulsing arc
+   box(3,.25,1.5,0x8498a9,0,-.3,0);
+   movingCyl(.13,.13,.9,0x34495e,-.9,.65,0,'torchx');
+   movingCyl(.045,.02,.28,0xffbd36,-.9,.12,0,'arc');
+   for(let k=0;k<7;k++)cyl(.045,.045,.08,0xff9d25,-.9+k*.3,-.12,0);
+ } else if(i===7){
+   box(2.8,.35,1.8,0x78909c,0,-.2,0);
+   movingCyl(.58,.58,.42,0x0f766e,0,.35,0,'spin');
+   movingBox(.3,.35,.3,0xf59e0b,-.8,.25,0,'pulse');
+ } else if(i<=10){
+   // Forming: die, sheet, moving punch and formed section
+   box(2.8,.35,1.7,0x73899b,0,-.4,0);movingBox(1.55,.14,.78,0xe4a72e,0,-.12,0,'sheet');
+   movingCyl(.42,.42,.9,0x52677c,0,.72,0,'punch');
+   movingBox(.22,.16,.2,0x28a5a5,0,-.02,0,'pulse');
+ } else if(i===11){
+   // General AM: powder bed, recoater and scanning laser
+   box(2.8,.15,2.2,0x647e91,0,-.45,0);box(2.4,.1,1.8,0xb8a98b,0,-.32,0);
+   for(let k=0;k<4;k++)box(.7,.12,.55,[0x22a6b3,0x168aad,0x0e7490][k%3],0,-.22+k*.12,0);
+   movingBox(2.5,.08,.16,0x52677c,-1,.02,-.65,'recoat');
+   movingCyl(.13,.13,.48,0x34495e,-.8,.62,0,'scanhead');
+   movingCyl(.035,.035,.5,0xffb52e,-.8,.27,0,'beam');
+ } else if(i===12){
+   // VPP: resin vat, build plate and Z elevator, UV beam
+   box(2.8,.15,2.2,0x647e91,0,-.45,0);box(2.2,.65,1.5,0x8ed7dc,0,-.05,0);
+   movingBox(1.0,.08,.75,0x52677c,0,.34,0,'platformz');
+   for(let k=0;k<4;k++)box(.62,.09,.48,0x1b9aaa,0,.4+k*.1,0);
+   movingCyl(.13,.13,.48,0x34495e,0,1.0,0,'uv');
+ } else if(i===13){
+   // Laser cutting / welding / surface modification head
+   box(3,.25,1.6,0x8195a7,0,-.4,0);
+   movingCyl(.3,.16,.8,0x3c5065,-1,.7,0,'laserx');
+   movingCyl(.055,.02,.72,0xffa51f,-1,.12,0,'beam');
+   movingBox(.22,.12,.18,0xffcf5a,-.4,-.24,0,'pulse');
+ } else {
+   // Laser evaluation: scanning head, visible heat affected track
+   box(3,.25,1.6,0x8195a7,0,-.4,0);
+   movingCyl(.3,.16,.8,0x3c5065,-1,.7,0,'laserx');
+   movingCyl(.055,.02,.72,0xffa51f,-1,.12,0,'beam');
+   movingBox(1.2,.025,.13,0xff9b31,-.7,-.25,0,'track');
+ }
+}
+function renderParams(){let ps=params[idx];paramControls.innerHTML=ps.map((p,j)=>'<div style="margin:12px 0"><label>'+p[0]+' <b id="pv'+j+'">'+p[1]+'</b></label><input type="range" min="'+p[2]+'" max="'+p[3]+'" step="'+((p[3]-p[2])/100)+'" value="'+p[1]+'" oninput="document.getElementById(\'pv'+j+'\').textContent=Number(this.value).toFixed(2);updateParams()"></div>').join('');updateParams()}
+function updateParams(){let v=[...document.querySelectorAll('#paramControls input')].map(x=>+x.value);if(!v.length)return;metricA.textContent=v[0].toFixed(2);metricB.textContent=v[1].toFixed(2);metricC.textContent=(v[0]/Math.max(.01,v[1])).toFixed(2);metricD.textContent=Math.min(99,Math.round(20+Math.abs(v[0]-params[idx][0][1])/(params[idx][0][3]-params[idx][0][2])*70))+'/100';simInsight.textContent='Parameter mengubah indikator konseptual. Gerakan animasi menunjukkan urutan mekanisme proses, bukan prediksi fisika kuantitatif. Nilai aktual memerlukan data material, mesin, geometri, kalibrasi, dan validasi eksperimen.';if(objects.length>2){let scale=1+Math.min(.5,Math.abs(v[0]-params[idx][0][1])/Math.max(1,params[idx][0][3]-params[idx][0][2]));objects[1].scale.y=scale}}
+function show(i){
+ idx=i;document.querySelectorAll('.topic').forEach((e,k)=>e.classList.toggle('active',k===i));
+ processTag.textContent=topics[i][0];simTitle.textContent=topics[i][1];buildModel();renderParams();
+ let t=topics[i],sourceNote='';
+ if(i===11)sourceNote='Basis dokumen: Clemson, Chapter 4 §4.1, pp. 127–131; §4.3–4.5 memperdalam PBF, DED, dan Material Extrusion. PDF pp. 5–9 dan 19–42.';
+ else if(i===12)sourceNote='Basis dokumen: Clemson, Chapter 4 §4.2, pp. 133–141. Materi mencakup SLA, DLP, CLIP, fotokimia, resin, exposure energy, layer thickness, orientation, support, post-curing, dan aplikasi.';
+ else if(i===13)sourceNote='Dukungan parsial: laser dibahas sebagai sumber energi PBF (§4.3) dan DED (§4.4), termasuk laser-based DED. Laser cutting, laser welding konvensional, dan surface modification perlu referensi tambahan.';
+ else if(i===14)sourceNote='Belum ada pembahasan evaluasi laser cutting/welding/surface modification secara khusus dalam Chapter 4 PDF. Gunakan referensi laser manufacturing tambahan.';
+ else sourceNote='Catatan verifikasi: topik ini termasuk Mg 1–11 pada RPS, tetapi tidak dibahas dalam PDF Chapter 4 Additive Manufacturing yang diunggah. Perlu dicocokkan dengan bab/referensi casting, machining, welding, dan forming.';
+ const m=meetingMaterials[i];
+ let extended = (i===11 || i===12 || i===13 || i===14) ? `<details class="reading"><summary>Buka bahan ajar lengkap Additive Manufacturing (dokumen sumber, ±4.000 kata)</summary><div class="readingbody">${amFullReading}</div></details>` : '';
+ topicDetail.innerHTML=`<span class="tag">${m.meeting}</span><h3>${m.title}</h3><p>${t[2]}</p><h4>Narasi teknis pertemuan</h4><p>${m.narrative}</p><div class="callout"><b>Status sumber dan batas verifikasi:</b> ${sourceNote}</div><div class="case"><b>Studi kasus / tugas analisis</b><p>${m.case}</p><b>Parameter dan keluaran yang harus dianalisis</b><p>${t[4]}</p><b>Produk pembelajaran</b><p>${m.outputs}</p><label>Jawaban mahasiswa</label><textarea id="answer${i}" placeholder="Tuliskan analisis, perhitungan, asumsi, potensi cacat, dan rekomendasi..."></textarea></div>${extended}`
+}
+function buildCards(){topicCards.innerHTML=topics.map((t,i)=>'<div class="topic" onclick="show('+i+')"><span class="tag">'+t[0]+'</span><br><b>'+t[1]+'</b><p class="small">'+t[2].slice(0,120)+'...</p></div>').join('')}
+function animate(){
+ requestAnimationFrame(animate);if(!renderer)return;
+ if(running){
+   phase+=.025;
+   movers.forEach((m,j)=>{
+     const o=m.o,t=phase;
+     if(m.kind==='spin')o.rotation.y+=.045;
+     if(m.kind==='pour')o.position.y=m.y+Math.sin(t*2)*.12;
+     if(m.kind==='pulse'){let s=1+.22*Math.sin(t*4+j);o.scale.set(s,s,s)}
+     if(m.kind==='spark'){o.position.y=m.y+Math.abs(Math.sin(t*5))*.22;o.position.x=m.x+Math.sin(t*3)*.12}
+     if(m.kind==='toolx')o.position.x=.72+.48*Math.sin(t*.7);
+     if(m.kind==='chip'){o.position.x=.58+.5*Math.abs(Math.sin(t*1.7));o.position.y=.28+Math.abs(Math.sin(t*2.1))*.18}
+     if(m.kind==='torchx'||m.kind==='laserx'||m.kind==='scanhead')o.position.x=-1+2*Math.abs(Math.sin(t*.42));
+     if(m.kind==='arc'||m.kind==='beam'||m.kind==='uv'){let s=.72+.5*Math.abs(Math.sin(t*4));o.scale.y=s;o.material.emissive=new THREE.Color(0xff8a00);o.material.emissiveIntensity=.35+.6*Math.abs(Math.sin(t*4))}
+     if(m.kind==='punch')o.position.y=.52+.22*Math.sin(t*1.6);
+     if(m.kind==='sheet')o.position.y=-.12+.07*Math.sin(t*1.6);
+     if(m.kind==='platformz')o.position.y=.34+.18*Math.sin(t*.8);
+     if(m.kind==='recoat')o.position.x=-1.2+2.4*((t*.16)%1);
+     if(m.kind==='track')o.position.x=-.7+1.2*Math.sin(t*.4);
+   });
+ }
+ renderer.render(scene,camera)
+}
+function resize(){if(!renderer)return;let c=document.getElementById('scene');renderer.setSize(c.clientWidth,c.clientHeight,false);camera.aspect=c.clientWidth/c.clientHeight;camera.updateProjectionMatrix()}
+function toggleRun(){running=!running;runBtn.textContent=running?'Jeda simulasi':'Jalankan simulasi'}
+function resetScene(){running=false;phase=0;runBtn.textContent='Jalankan simulasi';buildModel()}
+function rotateScene(){if(camera){camera.position.x=-camera.position.x;camera.position.z=-camera.position.z;camera.lookAt(0,0,0)}}
+const quiz=[['Proses penuangan logam cair ke rongga cetakan disebut?', ['Casting','MEX','VPP','Sheet lamination'],0],['Nukleasi dan pertumbuhan dendrit merupakan bagian dari?', ['Pemesinan','Solidifikasi','Pengelasan','Laser cutting'],1],['Parameter yang menyatakan laju gerak pahat relatif terhadap benda kerja adalah?', ['Feed','Hardness','Layer height','Binder saturation'],0],['HAZ pada pengelasan adalah?', ['Heat affected zone','Powder bed zone','Curing zone','Cutting zone'],0],['Kriteria von Mises digunakan untuk mengevaluasi?', ['Awal luluh material ulet','Warna permukaan','Kelembapan resin','Laju tetesan'],0],['Proses AM yang mengeraskan resin dengan cahaya adalah?', ['DED','VPP','BJ','SHL'],1],['Laser cutting dan laser welding sama-sama dipengaruhi oleh?', ['Daya dan kecepatan proses','Infill saja','Binder saturation','Sheet overlap saja'],0]];
+function buildQuiz(){questions.innerHTML=quiz.map((q,i)=>'<div style="padding:12px 0;border-bottom:1px solid #d8e4ed"><b>'+(i+1)+'. '+q[0]+'</b>'+q[1].map((a,j)=>'<label style="display:flex;gap:8px;font-weight:500"><input style="width:auto" type="radio" name="q'+i+'" value="'+j+'">'+String.fromCharCode(65+j)+'. '+a+'</label>').join('')+'</div>').join('')}
+function grade(){let n=0,s=0;quiz.forEach((q,i)=>{let a=document.querySelector('input[name=q'+i+']:checked');if(a){n++;if(+a.value===q[2])s++}});score.innerHTML='<b>Skor: '+s+'/'+quiz.length+' ('+Math.round(s/quiz.length*100)+'%)</b><br>Terjawab: '+n+'/'+quiz.length+'. Studi kasus dinilai terpisah dengan rubrik dosen.'}
+function saveId(){localStorage.setItem('advman_id',JSON.stringify({nim:nim.value,nama:nama.value,prodi:prodi.value,kelas:kelas.value}));saved.textContent='Identitas tersimpan di browser.'}
+try{let d=JSON.parse(localStorage.getItem('advman_id')||'{}');['nim','nama','prodi','kelas'].forEach(k=>{if(d[k])document.getElementById(k).value=d[k]})}catch(e){}
+buildCards();buildQuiz();show(0);init();
+</script></body></html>
